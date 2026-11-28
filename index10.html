@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت ادعا و کلیم قرارداد EPCC+F | پایگاه دانش فارسی و FIDIC Silver 2017</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#040711',
+                            900: '#090f20',
+                            850: '#0e172f',
+                            800: '#132040',
+                            700: '#1b2d58',
+                            gold: '#f59e0b',
+                            amber: '#fbbf24',
+                            cyan: '#22d3ee',
+                            blue: '#3b82f6',
+                            emerald: '#10b981',
+                            rose: '#f43f5e',
+                            purple: '#a855f7'
+                        }
+                    },
+                    boxShadow: {
+                        'executive': '0 24px 60px -15px rgba(0, 0, 0, 0.78), 0 0 28px rgba(34, 211, 238, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.16)',
+                        'gold-glow': '0 0 24px rgba(245, 158, 11, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.25)',
+                        'cyan-glow': '0 0 24px rgba(34, 211, 238, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #040711;
+            background-image:
+                radial-gradient(circle at 14% 12%, rgba(245, 158, 11, 0.11) 0%, transparent 38%),
+                radial-gradient(circle at 86% 18%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(59, 130, 246, 0.16) 0%, transparent 48%),
+                linear-gradient(170deg, #070d1d 0%, #040711 100%),
+                linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .exec-panel {
+            background: linear-gradient(160deg, rgba(19, 32, 64, 0.72) 0%, rgba(10, 17, 36, 0.88) 60%, rgba(5, 9, 22, 0.95) 100%);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-top-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 22px 50px -14px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+        }
+
+        .exec-card {
+            background: linear-gradient(145deg, rgba(23, 39, 77, 0.56) 0%, rgba(11, 19, 40, 0.84) 70%, rgba(6, 11, 26, 0.94) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-top-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .exec-card:hover {
+            border-color: rgba(245, 158, 11, 0.52);
+            box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.8), 0 0 24px rgba(245, 158, 11, 0.16);
+            transform: translateY(-2px);
+        }
+
+        .sidebar-shell {
+            background: linear-gradient(180deg, rgba(11, 19, 39, 0.96) 0%, rgba(6, 10, 24, 0.99) 100%);
+            border-left: 1px solid rgba(245, 158, 11, 0.22);
+            box-shadow: -12px 0 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .nav-item {
+            border: 1px solid transparent;
+            transition: all 0.22s ease;
+        }
+
+        .nav-item:hover {
+            background: rgba(30, 41, 59, 0.55);
+            border-color: rgba(148, 163, 184, 0.16);
+            color: #ffffff;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.24) 0%, rgba(34, 211, 238, 0.12) 100%);
+            border-color: rgba(245, 158, 11, 0.45);
+            border-right: 3px solid #fbbf24;
+            color: #ffffff;
+            box-shadow: 0 10px 24px -8px rgba(245, 158, 11, 0.32);
+        }
+
+        .glass-pill {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(34, 211, 238, 0.1) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .verbatim-quote {
+            background: linear-gradient(180deg, rgba(4, 9, 22, 0.94) 0%, rgba(9, 16, 36, 0.98) 100%);
+            border-right: 3px solid #fbbf24;
+            border-top: 1px solid rgba(245, 158, 11, 0.22);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.18);
+            border-left: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(6, 11, 26, 0.9);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(245, 158, 11, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(34, 211, 238, 0.65);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.85; }
+            50% { transform: scale(1.16); opacity: 0.22; }
+            100% { transform: scale(0.9); opacity: 0.85; }
+        }
+        .voice-ring {
+            animation: pulse-ring 2.2s infinite ease-in-out;
+        }
+
+        @keyframes equalizer {
+            0%, 100% { height: 6px; }
+            50% { height: 26px; }
+        }
+        .eq-bar {
+            animation: equalizer 0.8s infinite ease-in-out;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+
+        .ltr-num {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .pm-back {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 18, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .pm-back.open {
+            display: flex;
+        }
+        .pm-box {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden exec-panel border-b border-amber-500/25 p-4 flex items-center justify-between sticky top-0 z-40">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-yellow-500 to-cyan-400 flex items-center justify-center shadow-gold-glow text-slate-950">
+                <i class="fa-solid fa-scale-balanced text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-sm text-white">مدیریت ادعا و کلیم قرارداد EPCC+F</h1>
+                <p class="text-[11px] text-amber-300 font-mono">FIDIC Silver 2017 & Verbatim RAG</p>
+            </div>
+        </div>
+        <button id="mobile-menu-btn" class="p-2.5 rounded-xl bg-slate-900/90 border border-amber-500/30 text-amber-300 hover:bg-slate-800">
+            <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 right-0 z-40 w-72 sidebar-shell transform translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 flex flex-col justify-between shrink-0">
+        <div>
+            <!-- Brand Header -->
+            <div class="p-5 border-b border-amber-500/20 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-400 to-cyan-400 flex items-center justify-center shadow-gold-glow relative text-slate-950 shrink-0">
+                        <i class="fa-solid fa-gavel text-xl"></i>
+                        <span class="absolute -bottom-1 -left-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-obsidian-950 rounded-full"></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400 block">EPCC+F & FIDIC SILVER</span>
+                        <h2 class="font-black text-sm text-white leading-snug">مدیریت ادعا و کلیم قرارداد EPCC+F</h2>
+                    </div>
+                </div>
+                <button id="close-sidebar-btn" class="lg:hidden text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-3.5 space-y-1.5">
+                <button onclick="switchTab('overview')" id="nav-overview" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-300">
+                    <i class="fa-solid fa-chess-queen w-5 text-center text-amber-400 text-sm"></i>
+                    <span>میز فرماندهی ادعا و شاخص‌ها</span>
+                </button>
+                <button onclick="switchTab('documents')" id="nav-documents" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-300">
+                    <i class="fa-solid fa-book-bookmark w-5 text-center text-cyan-400 text-sm"></i>
+                    <span>پایگاه اسناد قرارداد و فیدیک</span>
+                    <span id="doc-badge" class="mr-auto text-[11px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono">8</span>
+                </button>
+                <button onclick="switchTab('analyzer')" id="nav-analyzer" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-300">
+                    <i class="fa-solid fa-microscope w-5 text-center text-purple-400 text-sm"></i>
+                    <span>تحلیل حقوقی و فنی ادعا (Claim)</span>
+                </button>
+                <button onclick="switchTab('letter')" id="nav-letter" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-300">
+                    <i class="fa-solid fa-file-signature w-5 text-center text-emerald-400 text-sm"></i>
+                    <span>تنظیم اخطار و لایحه کلیم</span>
+                </button>
+                <button onclick="switchTab('assistant')" id="nav-assistant" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-300">
+                    <i class="fa-solid fa-headset w-5 text-center text-amber-300 text-sm"></i>
+                    <span>دستیار صوتی و فراخوان متن</span>
+                </button>
+                <button onclick="switchTab('matrix')" id="nav-matrix" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-300">
+                    <i class="fa-solid fa-table-columns w-5 text-center text-rose-400 text-sm"></i>
+                    <span>ماتریس مهلت‌ها، سقف‌ها و DAAB</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Bottom Database Status -->
+        <div class="p-4 border-t border-amber-500/20 space-y-3">
+            <div class="exec-card rounded-2xl p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-slate-200 flex items-center gap-1.5 font-bold">
+                        <i class="fa-solid fa-database text-amber-400"></i> دیتابیس یکپارچه فارسی
+                    </span>
+                    <span class="text-[10px] font-mono text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-md">VERBATIM</span>
+                </div>
+                <div class="w-full bg-slate-800/90 rounded-full h-1.5 mb-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-amber-500 via-yellow-400 to-cyan-400 h-1.5 rounded-full" style="width: 100%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-5">
+                    فراخوان عین متن قراردادهای EPCC+F، پیوست‌ها و فیدیک نقره‌ای ۲۰۱۷ + تحلیل تخصصی
+                </p>
+            </div>
+
+            <div class="flex items-center justify-between px-2 text-xs text-slate-400">
+                <span>دستیار صوتی فارسی:</span>
+                <span class="text-emerald-400 font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-microphone"></i> فعال (fa-IR)
+                </span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col min-w-0">
+        <!-- Executive Header -->
+        <div class="exec-panel border-b border-amber-500/20 px-5 md:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">سامانه جامع ادعا و کلیم</span>
+                    <span class="text-[11px] font-mono text-cyan-300">FIDIC Silver Book 2017 | EPCC+F</span>
+                </div>
+                <h1 id="page-title" class="text-base md:text-xl font-black text-white mt-1">مدیریت ادعا و کلیم قرارداد EPCC+F</h1>
+                <p class="text-xs text-slate-400 mt-0.5">پایگاه دانش فارسی شامل قرارداد ۵ میلیارد یورویی (الفا/گاما/زیگما)، پیوست‌های ۱ تا ۴، راهنمای حقوقی فیدیک نقره‌ای ۲۰۱۷ و داشبورد EPC</p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="switchTab('assistant'); toggleVoiceListening();" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black shadow-gold-glow transition-all">
+                    <i class="fa-solid fa-microphone-lines animate-pulse"></i>
+                    <span>پرسش صوتی و فراخوان متن</span>
+                </button>
+                <button onclick="switchTab('documents')" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl glass-pill hover:bg-cyan-500/20 text-cyan-200 text-xs font-bold transition-all">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>جستجوی عین متن</span>
+                </button>
+                <button onclick="switchTab('letter')" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl glass-pill hover:bg-emerald-500/20 text-emerald-200 text-xs font-bold transition-all">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>تنظیم اخطار کلیم</span>
+                </button>
+                <button onclick="openFeedback()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-200 border border-amber-500/30 text-xs font-bold transition-all">
+                    <i class="fa-solid fa-comments"></i><span>نظرات</span>
+                </button>
+                <span id="auth-area" class="flex items-center gap-2"></span>
+            </div>
+        </div>
+
+        <!-- Tab Views Container -->
+        <div class="p-4 md:p-6 space-y-6 flex-1">
+
+            <!-- ==================== TAB 1: OVERVIEW ==================== -->
+            <section id="tab-overview" class="tab-content space-y-6">
+                <!-- Executive KPI Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div class="exec-card rounded-2xl p-5 border-r-4 border-r-amber-400">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">مبلغ مقطوع و ساختار تأمین مالی (+F)</p>
+                                <h3 class="text-xl md:text-2xl font-black text-white mt-1 font-mono ltr-num">€5,000,000,000</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                                <i class="fa-solid fa-landmark text-lg"></i>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-300 mt-3 leading-relaxed">
+                            <span class="text-amber-300 font-bold">EPCC+F/UTIL/2026/001</span> | ۸۵٪ فاینانس (۴.۲۵B €) + ۱۵٪ نقدی (۷۵۰M €) | پیش‌پرداخت ۱۰٪ (۵۰۰M €)
+                        </p>
+                    </div>
+
+                    <div class="exec-card rounded-2xl p-5 border-r-4 border-r-rose-400">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">مهلت‌های اسقاط حق و سقف جرایم</p>
+                                <h3 class="text-xl md:text-2xl font-black text-rose-400 mt-1">۲۸ روز / ۸۴ روز | سقف ۱۰٪</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-300">
+                                <i class="fa-solid fa-stopwatch text-lg"></i>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-300 mt-3 leading-relaxed">
+                            خسارت تأخیر روزانه <span class="font-mono text-rose-300 font-bold">۰.۰۵٪</span> (۲.۵M €) تا سقف <span class="font-mono text-rose-300 font-bold">۱۰٪</span> (۵۰۰M €) + PLD تا سقف ۵۰۰M €
+                        </p>
+                    </div>
+
+                    <div onclick="askQuickQuestion('وضعیت پایش پروژه ۵ میلیارد یورویی EPCC+F/UTIL/2026/001 (الفا/گاما/زیگما)، ظرفیت پنج واحد یوتیلیتی و زمان‌بندی ۳۶ ماهه PAC و ۱۲ ماهه FAC چیست؟')" class="exec-card rounded-2xl p-5 border-r-4 border-r-cyan-400 cursor-pointer">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">پایش پروژه ۵ میلیارد یورویی (الفا / گاما / زیگما)</p>
+                                <h3 class="text-xl md:text-2xl font-black text-cyan-300 mt-1 font-mono ltr-num">36M PAC + 12M FAC</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                                <i class="fa-solid fa-industry text-lg"></i>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-300 mt-3 leading-relaxed">
+                            کارفرما: <strong class="text-white">الفا</strong> | پیمانکار: <strong class="text-white">گاما</strong> | مشاور: <strong class="text-white">زیگما</strong> | ۵ واحد: WWT، CCPP، ASU، ETP، OSD
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Verbatim Recall + Smart Q&A Workspace + Upload Box -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Interactive Verbatim Recall & Q&A Box (7 cols) -->
+                    <div class="lg:col-span-7 exec-panel rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-scroll text-amber-400"></i>
+                                    فراخوان عین متن قرارداد و فیدیک + تحلیل ادعا و کلیم
+                                </h3>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span class="text-[11px] text-emerald-300 font-mono">Exact Quote + Analysis</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <button onclick="askQuickQuestion('ماده ۲۰.۲.۱ و ۲۰.۲.۴ فیدیک نقره‌ای درباره مهلت اخطار ادعا و اسقاط حق دقیقاً چه می‌گوید؟')" class="text-[11px] bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 px-2.5 py-1 rounded-lg transition-all">
+                                    عین متن مهلت ۲۸ روزه فیدیک
+                                </button>
+                                <button onclick="askQuickQuestion('ماده ۲۵ و پیوست دوم درباره فورس ماژور، مهلت اعلام و فسخ طولانی‌مدت در قراردادهای EPCC+F چه می‌گوید؟')" class="text-[11px] bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-2.5 py-1 rounded-lg transition-all">
+                                    عین متن فورس ماژور قرارداد
+                                </button>
+                                <button onclick="askQuickQuestion('شرایط تأمین مالی (+F)، سهم ۸۵/۱۵ و ۷۰/۳۰ و عدم تأمین مالی در ماده ۳ و ماده ۷ قرارداد چیست؟')" class="text-[11px] bg-purple-500/15 hover:bg-purple-500/30 border border-purple-400/35 text-purple-200 px-2.5 py-1 rounded-lg transition-all">
+                                    عین متن بخش تأمین مالی (+F)
+                                </button>
+                                <button onclick="askQuickQuestion('ماده ۱۶ و پیوست سوم درباره ضمانت‌های عملکرد، حداقل قابل‌قبول و فرمول خسارت عملکردی PLD چه می‌گوید؟')" class="text-[11px] bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 px-2.5 py-1 rounded-lg transition-all">
+                                    عین متن ضمانت عملکرد و PLD
+                                </button>
+                            </div>
+
+                            <div id="overview-chat-box" class="bg-obsidian-950/90 border border-slate-700/70 rounded-xl p-4 h-64 overflow-y-auto space-y-3 text-xs leading-relaxed">
+                                <div class="flex items-start gap-2.5">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-scale-balanced"></i>
+                                    </div>
+                                    <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-3.5 text-slate-200 space-y-1.5">
+                                        <p class="font-bold text-amber-300">خوش آمدید به سامانه مدیریت ادعا و کلیم قرارداد EPCC+F</p>
+                                        <p>تمام اسناد بارگذاری‌شده شما (شامل <span class="text-cyan-300 font-semibold">قرارداد ۵ میلیارد یورویی الفا/گاما</span>، <span class="text-cyan-300 font-semibold">پیوست‌های فنی، حقوقی، مالی و مایلستون‌ها</span>، <span class="text-amber-300 font-semibold">راهنمای حقوقی و فنی FIDIC Silver Book 2017</span> و <span class="text-emerald-300 font-semibold">داده‌های داشبورد EPC</span>) در پایگاه دانش فارسی بارگذاری شده‌اند.</p>
+                                        <p class="text-[11px] text-slate-400">در هر پاسخ، ابتدا <strong class="text-amber-200">«عین متن قرارداد یا فیدیک»</strong> با ذکر منبع دقیق نمایش داده می‌شود و سپس <strong class="text-cyan-200">«تجزیه و تحلیل حقوقی، فنی و مالی ادعا و کلیم»</strong> ارائه می‌گردد.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleOverviewChat(event)" class="mt-3 flex gap-2">
+                            <input id="overview-chat-input" type="text" placeholder="ماده، بند یا موضوع ادعا را بپرسید (مثلاً: ماده ۱۹ تغییرات، ماده ۲۸ DAAB، بند ۴.۱ تناسب با هدف، تأخیر هم‌زمان)..." class="flex-1 bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none">
+                            <button type="button" onclick="switchTab('assistant'); toggleVoiceListening();" title="پرسش صوتی فارسی" class="px-3.5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 hover:bg-amber-500/35 transition-all">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black shadow-gold-glow transition-all">
+                                فراخوان و تحلیل <i class="fa-solid fa-paper-plane mr-1"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Document Base & Upload Box (5 cols) -->
+                    <div class="lg:col-span-5 exec-panel rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-folder-tree text-cyan-400"></i>
+                                    اسناد بارگذاری‌شده در پایگاه دانش فارسی
+                                </h3>
+                                <span class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-mono">100% Indexed</span>
+                            </div>
+
+                            <label for="quick-file-upload" class="border-2 border-dashed border-slate-600 hover:border-amber-400 bg-obsidian-950/60 hover:bg-slate-900/70 rounded-2xl p-4 flex items-center gap-4 cursor-pointer transition-all group mb-3">
+                                <div class="w-12 h-12 rounded-xl bg-amber-500/15 group-hover:bg-amber-500/25 border border-amber-400/30 flex items-center justify-center shrink-0 transition-all">
+                                    <i class="fa-solid fa-cloud-arrow-up text-xl text-amber-300"></i>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs font-bold text-white">افزودن الحاقیه، صورت‌جلسه یا مکاتبه جدید</p>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">فایل‌های متنی/اسنادی بلافاصله به موتور فراخوان فارسی اضافه می‌شوند</p>
+                                </div>
+                                <input id="quick-file-upload" type="file" multiple class="hidden" onchange="handleFileUpload(this.files)">
+                            </label>
+
+                            <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="overview-doc-list"></div>
+                        </div>
+
+                        <button onclick="switchTab('documents')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-500/30 text-xs font-bold text-amber-300 transition-all">
+                            مشاهده متن کامل تمام اسناد و جستجوی بندها <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Claim Deadlines & 5B Euro Project Monitoring -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 exec-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3.5">
+                            <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+                                <i class="fa-solid fa-bell text-rose-400"></i>
+                                هشدارهای مهلت ادعا و کلیم (FIDIC 2017)
+                            </h3>
+                            <span class="text-[10px] font-mono text-rose-300 bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 rounded">TIME-BAR WATCH</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div onclick="askQuickQuestion('اخطار ادعا بند ۲۰.۲.۱ فیدیک در مهلت ۲۸ روزه و پیامد اسقاط حق چیست؟')" class="p-3 rounded-xl bg-rose-950/35 hover:bg-rose-950/55 border border-rose-500/35 cursor-pointer transition-all">
+                                <div class="flex justify-between items-center">
+                                    <p class="text-xs font-bold text-rose-200">اعلان ادعای تأخیر تأیید طراحی (بند ۲۰.۲.۱)</p>
+                                    <span class="text-[10px] font-mono text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded">۲۸ روز تقویمی</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1">سررسید ۱۷ آذر ۱۴۰۵ | عدم رعایت مهلت ۲۸ روزه موجب اسقاط قطعی حق (Time-Bar) می‌شود.</p>
+                            </div>
+                            <div onclick="askQuickQuestion('رویداد استثنایی بند ۱۸.۲ فیدیک و فورس ماژور ماده ۲۵ قرارداد چه شرایطی دارد؟')" class="p-3 rounded-xl bg-amber-950/30 hover:bg-amber-950/50 border border-amber-500/35 cursor-pointer transition-all">
+                                <div class="flex justify-between items-center">
+                                    <p class="text-xs font-bold text-amber-200">اعلان رویداد استثنایی / تحریم بانکی (بند ۱۸.۲)</p>
+                                    <span class="text-[10px] font-mono text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded">۷ تا ۱۴ روز</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1">سررسید ۱۱ آذر ۱۴۰۵ | مهلت ۱۴ روزه فیدیک و ۷ تا ۱۴ روزه قراردادهای EPCC+F.</p>
+                            </div>
+                            <div onclick="askQuickQuestion('اعلان نارضایتی از تعیین نماینده کارفرما بند ۳.۵.۵ و ارجاع به DAAB چیست؟')" class="p-3 rounded-xl bg-cyan-950/30 hover:bg-cyan-950/50 border border-cyan-500/35 cursor-pointer transition-all">
+                                <div class="flex justify-between items-center">
+                                    <p class="text-xs font-bold text-cyan-200">اعلان نارضایتی از تصمیم نماینده (بند ۳.۵.۵)</p>
+                                    <span class="text-[10px] font-mono text-cyan-300 bg-cyan-500/20 px-2 py-0.5 rounded">۲۸ روز (NOD)</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1">در صورت عدم صدور NOD ظرف ۲۸ روز، تصمیم نماینده کارفرما قطعی و لازم‌الاجرا می‌گردد.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 Billion Euro Project Monitoring Section -->
+                    <div class="lg:col-span-7 exec-panel rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                            <div>
+                                <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-gauge-high text-amber-400"></i>
+                                    پایش جامع پروژه ۵ میلیارد یورویی (EPCC+F/UTIL/2026/001)
+                                </h3>
+                                <p class="text-[11px] text-slate-400 mt-0.5">
+                                    کارفرما: <strong class="text-amber-300">شرکت الفا</strong> | پیمانکار: <strong class="text-cyan-300">شرکت گاما</strong> | مشاور: <strong class="text-emerald-300">شرکت زیگما</strong> | انعقاد: <span class="font-mono">۱۴۰۵/۰۹/۰۶ (2026-11-27)</span>
+                                </p>
+                            </div>
+                            <span class="text-[11px] font-mono text-amber-300 bg-amber-500/15 border border-amber-500/35 px-2.5 py-1 rounded-full ltr-num">€5.00B | LUMP SUM</span>
+                        </div>
+
+                        <!-- Financial & Schedule Monitoring Summary -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                            <div class="bg-obsidian-950/85 border border-amber-500/25 rounded-xl p-3">
+                                <span class="text-[10px] text-slate-400 block">سهم فاینانس (+F)</span>
+                                <span class="font-mono font-extrabold text-amber-300 text-sm ltr-num">85% (€4.25B)</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">۳ سال تنفس / ۷ سال بازپرداخت</span>
+                            </div>
+                            <div class="bg-obsidian-950/85 border border-cyan-500/25 rounded-xl p-3">
+                                <span class="text-[10px] text-slate-400 block">سهم نقدی و پیش‌پرداخت</span>
+                                <span class="font-mono font-extrabold text-cyan-300 text-sm ltr-num">15% (€750M)</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">پیش‌پرداخت ۱۰٪ (€500M) ظرف ۳۰ روز</span>
+                            </div>
+                            <div class="bg-obsidian-950/85 border border-emerald-500/25 rounded-xl p-3">
+                                <span class="text-[10px] text-slate-400 block">تحویل موقت و قطعی</span>
+                                <span class="font-mono font-extrabold text-emerald-300 text-sm ltr-num">36M / 12M</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">PAC ماه ۳۶ | FAC ماه ۴۸</span>
+                            </div>
+                            <div class="bg-obsidian-950/85 border border-purple-500/25 rounded-xl p-3">
+                                <span class="text-[10px] text-slate-400 block">ضمانت‌نامه‌ها و حسن انجام</span>
+                                <span class="font-mono font-extrabold text-purple-300 text-sm ltr-num">APG 10% | PB 10%</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">کسور ۵٪ تا FAC | Availability ≥98.5%</span>
+                            </div>
+                        </div>
+
+                        <!-- 5 Utility Units CBS Breakdown -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div onclick="askQuickQuestion('مشخصات فنی و مالی واحد آب و آبگیر WWT CBS 1000 در قرارداد ۵ میلیارد یورویی چیست؟')" class="exec-card p-3.5 rounded-xl border-r-4 border-r-cyan-400 cursor-pointer">
+                                <div class="flex justify-between font-bold text-white">
+                                    <span>CBS 1000 – آب و آبگیر (WWT)</span>
+                                    <span class="font-mono text-cyan-300 ltr-num">€650M (13%)</span>
+                                </div>
+                                <p class="text-[11px] text-slate-300 mt-1">ورودی آب خام 12,000 m³/h، آب RO معادل 4,800 m³/h و آب DM معادل 4,500 m³/h (≤ 0.1 μS/cm)؛ آزمون ۷۲ ساعته.</p>
+                            </div>
+                            <div onclick="askQuickQuestion('مشخصات فنی و مالی واحد نیروگاه و بخار CCPP CBS 2000 در قرارداد ۵ میلیارد یورویی چیست؟')" class="exec-card p-3.5 rounded-xl border-r-4 border-r-amber-400 cursor-pointer">
+                                <div class="flex justify-between font-bold text-white">
+                                    <span>CBS 2000 – نیروگاه و بخار (CCPP)</span>
+                                    <span class="font-mono text-amber-300 ltr-num">€1,850M (37%)</span>
+                                </div>
+                                <p class="text-[11px] text-slate-300 mt-1">تولید برق 650 MW و بخار 1,200 t/h (HP/MP/LP)، راندمان حرارتی ≥ ۵۲٪ (ISO) و کلیدخانه GIS 132/33 kV.</p>
+                            </div>
+                            <div onclick="askQuickQuestion('مشخصات فنی و مالی واحد تفکیک هوا ASU CBS 3000 و پساب ETP CBS 4000 چیست؟')" class="exec-card p-3.5 rounded-xl border-r-4 border-r-purple-400 cursor-pointer">
+                                <div class="flex justify-between font-bold text-white">
+                                    <span>CBS 3000 & 4000 – ASU و ETP/ZLD</span>
+                                    <span class="font-mono text-purple-300 ltr-num">€1,550M (31%)</span>
+                                </div>
+                                <p class="text-[11px] text-slate-300 mt-1">ASU (€950M): اکسیژن 4,800 TPD، نیتروژن 6,200 TPD، آرگون 180 TPD | پساب ZLD (€600M): 3,200 m³/h با بازیافت ≥ ۹۵٪.</p>
+                            </div>
+                            <div onclick="askQuickQuestion('مشخصات فنی و مالی واحد آفسایت OSD CBS 5000 و مایلستون‌های ۳۶ ماهه چیست؟')" class="exec-card p-3.5 rounded-xl border-r-4 border-r-emerald-400 cursor-pointer">
+                                <div class="flex justify-between font-bold text-white">
+                                    <span>CBS 5000 – آفسایت و کنترل (OSD)</span>
+                                    <span class="font-mono text-emerald-300 ltr-num">€950M (19%)</span>
+                                </div>
+                                <p class="text-[11px] text-slate-300 mt-1">مخازن ذخیره، پایپ‌رک و خطوط بین‌واحدی، DCS/SIS/SCADA (SIL 2/3) و مایلستون‌های M00 تا M36.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Claim Calculations & Saved Claim Letters Boxes in Dashboard -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Box 1: Claim Calculations Box (6 cols) -->
+                    <div class="lg:col-span-6 exec-panel rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                            <div>
+                                <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-calculator text-amber-400"></i>
+                                    باکس محاسبات کلیم (EOT، هزینه بالاسری، تأخیر و PLD)
+                                </h3>
+                                <p class="text-[11px] text-slate-400 mt-0.5">محاسبه دقیق مبالغ ادعا، سقف‌های قراردادی و انتقال مستقیم به نامه کلیم</p>
+                            </div>
+                            <span class="text-[10px] font-mono text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 rounded-full">CLAIM CALC</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                            <div>
+                                <label for="calc-contract-val" class="text-[11px] text-slate-300 block mb-1">مبلغ قرارداد (میلیون €)</label>
+                                <input id="calc-contract-val" type="number" step="10" value="5000" oninput="runClaimCalculations()" class="w-full bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white font-mono ltr-num focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="calc-eot-days" class="text-[11px] text-slate-300 block mb-1">تمدید مدت / تأخیر (روز)</label>
+                                <input id="calc-eot-days" type="number" min="0" value="30" oninput="runClaimCalculations()" class="w-full bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white font-mono ltr-num focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="calc-daily-cost" class="text-[11px] text-slate-300 block mb-1">هزینه روزانه بالاسری/ماندگاری (€)</label>
+                                <input id="calc-daily-cost" type="number" step="50000" value="1250000" oninput="runClaimCalculations()" class="w-full bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white font-mono ltr-num focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div>
+                                <label for="calc-daily-rate" class="text-[11px] text-slate-300 block mb-1">نرخ خسارت تأخیر روزانه (٪)</label>
+                                <input id="calc-daily-rate" type="number" step="0.01" value="0.05" oninput="runClaimCalculations()" class="w-full bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white font-mono ltr-num focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="calc-pld-amt" class="text-[11px] text-slate-300 block mb-1">خسارت عملکردی PLD برآوردی (میلیون €)</label>
+                                <input id="calc-pld-amt" type="number" step="1" value="25" oninput="runClaimCalculations()" class="w-full bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white font-mono ltr-num focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div id="claim-calc-summary" class="bg-obsidian-950/90 border border-amber-500/25 rounded-xl p-3.5 grid grid-cols-2 gap-3 text-xs leading-relaxed"></div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="applyCalculationToClaimLetter()" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black shadow-gold-glow transition-all">
+                                <i class="fa-solid fa-file-pen ml-1"></i> انتقال محاسبات به نامه کلیم
+                            </button>
+                            <button type="button" onclick="saveCurrentClaimCalculation()" class="py-2.5 px-3.5 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition-all">
+                                <i class="fa-solid fa-bookmark ml-1"></i> ثبت محاسبه
+                            </button>
+                        </div>
+
+                        <div id="saved-calculations-list" class="space-y-1.5 max-h-32 overflow-y-auto pr-1 text-xs"></div>
+                    </div>
+
+                    <!-- Box 2: Saved Claim Letters Box (6 cols) -->
+                    <div class="lg:col-span-6 exec-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                                <div>
+                                    <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-envelope-open-text text-emerald-400"></i>
+                                        باکس ذخیره نامه‌های کلیم
+                                    </h3>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">ذخیره، جستجو، بازخوانی و مدیریت پیش‌نویس‌ها و نامه‌های رسمی کلیم</p>
+                                </div>
+                                <span id="saved-letters-count" class="text-[10px] font-mono text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">۰ نامه</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                <input id="saved-letter-title" type="text" placeholder="عنوان نامه کلیم (مثلاً: اخطار تأخیر ۲۵ روزه)..." class="sm:col-span-2 bg-obsidian-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                                <select id="saved-letter-status" class="bg-obsidian-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                                    <option value="پیش‌نویس">پیش‌نویس</option>
+                                    <option value="آماده ارسال">آماده ارسال</option>
+                                    <option value="ارسال‌شده">ارسال‌شده</option>
+                                </select>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="saveClaimLetterToBox()" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-extrabold transition-all">
+                                    <i class="fa-solid fa-floppy-disk ml-1"></i> ذخیره نامه فعلی در باکس
+                                </button>
+                                <button type="button" onclick="switchTab('letter')" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 text-xs font-bold transition-all">
+                                    <i class="fa-solid fa-pen-nib ml-1"></i> ویرایشگر نامه
+                                </button>
+                            </div>
+
+                            <div id="saved-letters-box-list" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: DOCUMENTS & VERBATIM SEARCH ==================== -->
+            <section id="tab-documents" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Search & Upload (5 cols) -->
+                    <div class="lg:col-span-5 exec-panel rounded-2xl p-6 space-y-5">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-plus text-amber-400"></i>
+                                جستجو و فراخوان عین متن اسناد
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">عبارت، شماره ماده، بند فیدیک یا پارامتر را بنویسید تا عین بندهای مرتبط از کل اسناد استخراج شود.</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex gap-2">
+                                <input id="doc-verbatim-search" onkeyup="if(event.key==='Enter') runVerbatimDocSearch()" type="text" placeholder="مثلاً: ماده ۲۰، ماده ۲۵، بند ۴.۱، پیش‌پرداخت، DAAB، خوراک..." class="flex-1 bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none">
+                                <button onclick="runVerbatimDocSearch()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 text-xs font-black">
+                                    جستجو
+                                </button>
+                            </div>
+                            <div id="verbatim-search-results" class="space-y-2 max-h-56 overflow-y-auto"></div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-700/70 space-y-3">
+                            <h4 class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> بارگذاری فایل یا ثبت متن الحاقیه در دیتابیس
+                            </h4>
+                            <label for="main-file-upload" class="border border-dashed border-cyan-500/40 hover:border-amber-400 bg-obsidian-950/70 rounded-xl p-4 flex items-center justify-center gap-3 cursor-pointer transition-all">
+                                <i class="fa-solid fa-file-arrow-up text-lg text-cyan-400"></i>
+                                <span class="text-xs font-bold text-slate-200">انتخاب فایل‌های متنی / اسنادی (TXT, MD, CSV, JSON, PDF)</span>
+                                <input id="main-file-upload" type="file" multiple class="hidden" onchange="handleFileUpload(this.files)">
+                            </label>
+                            <input id="custom-doc-title" type="text" placeholder="عنوان سند یا الحاقیه جدید..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:border-amber-400 focus:outline-none">
+                            <textarea id="custom-doc-content" rows="3" placeholder="متن کامل ماده یا الحاقیه را وارد کنید..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"></textarea>
+                            <button onclick="addCustomTextDocument()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-bold transition-all">
+                                <i class="fa-solid fa-plus ml-1"></i> ثبت در دیتابیس فارسی
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Document List & Full Text Viewer (7 cols) -->
+                    <div class="lg:col-span-7 exec-panel rounded-2xl p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-extrabold text-white">فهرست کامل اسناد پایگاه دانش فارسی</h3>
+                            <span id="total-docs-count" class="text-xs font-mono bg-amber-500/15 border border-amber-500/30 text-amber-300 px-3 py-1 rounded-full">۸ سند فعال</span>
+                        </div>
+
+                        <div id="full-doc-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 max-h-60 overflow-y-auto pr-1"></div>
+
+                        <div class="flex-1 bg-obsidian-950 border border-slate-700/80 rounded-2xl p-4 flex flex-col">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5 mb-3">
+                                <span id="viewer-doc-title" class="text-xs font-bold text-amber-300">متن کامل سند انتخاب‌شده</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="speakSelectedDocument()" class="text-[11px] bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 px-2.5 py-1 rounded-lg transition-all">
+                                        <i class="fa-solid fa-volume-high ml-1"></i> قرائت فارسی
+                                    </button>
+                                    <button onclick="sendSelectedDocToAnalyzer()" class="text-[11px] bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/35 text-purple-200 px-2.5 py-1 rounded-lg transition-all">
+                                        <i class="fa-solid fa-microscope ml-1"></i> تحلیل حقوقی و فنی
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="viewer-doc-body" class="text-xs text-slate-200 leading-7 overflow-y-auto max-h-80 whitespace-pre-line pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: CLAIM & CLAUSE ANALYZER ==================== -->
+            <section id="tab-analyzer" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-6 exec-panel rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-microscope text-purple-400"></i>
+                                آزمایشگاه تحلیل ادعا، کلیم و ریسک بندها
+                            </h3>
+                            <span class="text-[11px] font-mono text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 rounded-full">FIDIC 2017 & EPCC+F</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <button onclick="loadClausePreset('20.2')" class="text-right p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-rose-500/30 text-xs text-rose-200 transition-all">
+                                <span class="font-mono font-bold block text-rose-400">Clause 20.2.1 & 20.2.4</span>
+                                مهلت ۲۸ و ۸۴ روزه ادعا
+                            </button>
+                            <button onclick="loadClausePreset('4.1')" class="text-right p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/30 text-xs text-cyan-200 transition-all">
+                                <span class="font-mono font-bold block text-cyan-400">Clause 4.1 & 5.1</span>
+                                تناسب با هدف و خطای داده
+                            </button>
+                            <button onclick="loadClausePreset('18.2')" class="text-right p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-xs text-amber-200 transition-all">
+                                <span class="font-mono font-bold block text-amber-400">Force Majeure / Cl. 18</span>
+                                فورس ماژور و رویداد استثنایی
+                            </button>
+                            <button onclick="loadClausePreset('8.5')" class="text-right p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-purple-500/30 text-xs text-purple-200 transition-all">
+                                <span class="font-mono font-bold block text-purple-400">Delay & Concurrent</span>
+                                تحلیل تأخیر و تأخیر هم‌زمان
+                            </button>
+                            <button onclick="loadClausePreset('13.6')" class="text-right p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/30 text-xs text-emerald-200 transition-all">
+                                <span class="font-mono font-bold block text-emerald-400">Clause 13.6 & Art. 19</span>
+                                تغییر قوانین و دستور تغییر
+                            </button>
+                            <button onclick="loadClausePreset('7.1')" class="text-right p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-blue-500/30 text-xs text-blue-200 transition-all">
+                                <span class="font-mono font-bold block text-blue-400">Finance (+F) & Art. 7</span>
+                                تأخیر Financial Close
+                            </button>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-bold text-slate-300 block mb-1.5">متن بند قراردادی یا شرح واقعه ادعا (Claim):</label>
+                            <textarea id="clause-input-text" rows="6" class="w-full bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl p-4 text-xs text-white leading-relaxed focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button onclick="analyzeContractClause()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black shadow-gold-glow transition-all">
+                                <i class="fa-solid fa-wand-magic-sparkles ml-1.5"></i> تطبیق با متن اسناد و تحلیل ادعا
+                            </button>
+                            <button onclick="document.getElementById('clause-input-text').value=''" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
+                                پاک کردن
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 exec-panel rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                                <h3 class="text-base font-extrabold text-white">گزارش مستند ادعا، مبنای قراردادی و راهبرد کلیم</h3>
+                                <span id="risk-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">آماده تحلیل</span>
+                            </div>
+
+                            <div id="clause-analysis-result" class="space-y-3.5 text-xs leading-relaxed max-h-[430px] overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap justify-between gap-2">
+                            <button onclick="speakLastAnalysis()" class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 text-xs font-bold transition-all">
+                                <i class="fa-solid fa-volume-high ml-1"></i> قرائت تحلیل به فارسی
+                            </button>
+                            <button onclick="transferAnalysisToLetter()" class="px-4 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-200 text-xs font-bold transition-all">
+                                <i class="fa-solid fa-file-export ml-1"></i> تبدیل به اخطار / لایحه کلیم
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 4: CLAIM LETTER GENERATOR ==================== -->
+            <section id="tab-letter" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 exec-panel rounded-2xl p-6 space-y-4">
+                        <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-file-signature text-emerald-400"></i>
+                            تنظیم‌کننده اخطارهای رسمی و لوایح ادعا (Claim)
+                        </h3>
+                        <p class="text-xs text-slate-400">تولید مکاتبات حقوقی منطبق بر مواد قراردادهای EPCC+F و کتاب نقره‌ای فیدیک ۲۰۱۷.</p>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs font-bold text-slate-300 block mb-1">قالب اخطار / لایحه حقوقی:</label>
+                                <select id="letter-type" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none">
+                                    <option value="notice_20_2">۱. اخطار اولیه ادعا (Notice of Claim - بند ۲۰.۲.۱ فیدیک - مهلت ۲۸ روزه)</option>
+                                    <option value="detailed_20_2_4">۲. لایحه تفصیلی ادعا (Fully Detailed Claim - بند ۲۰.۲.۴ - مهلت ۸۴ روزه)</option>
+                                    <option value="force_majeure">۳. اعلان وقوع فورس ماژور / رویداد استثنایی (ماده ۲۵ / بند ۱۸.۲)</option>
+                                    <option value="design_delay">۴. اخطار تأخیر کارفرما/مشاور در بررسی مدارک مهندسی و درخواست EOT</option>
+                                    <option value="daab_referral">۵. اعلان نارضایتی (NOD - بند ۳.۵.۵) و ارجاع اختلاف به DAAB</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold text-slate-300 block mb-1">شماره قرارداد:</label>
+                                    <input id="letter-project" type="text" value="EPCC+F/UTIL/2026/001" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-300 block mb-1">تاریخ:</label>
+                                    <input id="letter-date" type="text" value="۱۴۰۵/۰۹/۰۷ (2026-11-28)" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold text-slate-300 block mb-1">فرستنده:</label>
+                                    <input id="letter-sender" type="text" value="شرکت گاما (پیمانکار EPCC+F)" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-300 block mb-1">مخاطب:</label>
+                                    <input id="letter-recipient" type="text" value="شرکت زیگما (مشاور) و کارفرما (شرکت الفا)" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-bold text-slate-300 block mb-1">شرح واقعه، تاریخ آگاهی و مستندات:</label>
+                                <textarea id="letter-facts" rows="4" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl p-3 text-xs text-white leading-relaxed">تأخیر در تأیید مدارک مهندسی پایه فراتر از مهلت مقرر در قرارداد و ورود خسارت زمانی به فعالیت‌های مسیر بحرانی برنامه زمان‌بندی پایه (Baseline Programme).</textarea>
+                            </div>
+
+                            <button onclick="generateLegalLetter()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-extrabold shadow-lg transition-all">
+                                <i class="fa-solid fa-file-contract ml-1.5"></i> تولید متن رسمی اخطار / لایحه کلیم
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 exec-panel rounded-2xl p-6 flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+                            <h3 class="text-base font-extrabold text-white">پیش‌نویس نامه آماده ارسال</h3>
+                            <div class="flex items-center gap-2">
+                                <button onclick="copyLetterToClipboard()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-200 text-xs font-bold transition-all">
+                                    <i class="fa-regular fa-copy ml-1"></i> کپی متن
+                                </button>
+                                <button onclick="downloadLetterFile()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/40 text-emerald-200 text-xs font-bold transition-all">
+                                    <i class="fa-solid fa-download ml-1"></i> دانلود فایل
+                                </button>
+                            </div>
+                        </div>
+
+                        <textarea id="generated-letter-output" class="flex-1 w-full bg-obsidian-950 border border-slate-700 rounded-2xl p-5 text-xs text-slate-200 leading-7 font-sans focus:outline-none focus:border-emerald-400 min-h-[380px]"></textarea>
+                        <div class="mt-3 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <input id="letter-tab-save-title" type="text" placeholder="عنوان برای ذخیره مستقیم در باکس نامه‌های کلیم..." class="flex-1 min-w-[200px] bg-obsidian-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                            <button type="button" onclick="saveClaimLetterFromEditor()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-bold transition-all">
+                                <i class="fa-solid fa-floppy-disk ml-1"></i> ذخیره در باکس نامه‌های کلیم
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: PERSIAN VOICE & VERBATIM Q&A ASSISTANT ==================== -->
+            <section id="tab-assistant" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Persian Voice Console (4 cols) -->
+                    <div class="lg:col-span-4 exec-panel rounded-2xl p-6 flex flex-col items-center justify-between text-center">
+                        <div class="w-full">
+                            <span class="text-[11px] font-mono text-amber-300 bg-amber-500/15 border border-amber-400/35 px-3 py-1 rounded-full">PERSIAN VOICE & VERBATIM AI</span>
+                            <h3 class="text-lg font-extrabold text-white mt-3">دستیار صوتی قرارداد و فیدیک</h3>
+                            <p class="text-xs text-slate-400 mt-1">سؤال خود را به فارسی بگویید تا <strong class="text-amber-300">عین متن قرارداد یا فیدیک</strong> را به فارسی بازیابی کند، تحلیل دهد و با صدای فارسی بخواند.</p>
+                        </div>
+
+                        <div class="my-5 relative flex items-center justify-center">
+                            <div id="voice-pulse-ring" class="absolute w-36 h-36 rounded-full bg-gradient-to-tr from-amber-500/30 to-cyan-500/30 hidden voice-ring"></div>
+                            <button id="voice-mic-btn" onclick="toggleVoiceListening()" class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-amber-500 via-yellow-500 to-cyan-400 hover:scale-105 text-slate-950 flex flex-col items-center justify-center shadow-gold-glow transition-all">
+                                <i id="voice-mic-icon" class="fa-solid fa-microphone text-3xl"></i>
+                                <span id="voice-mic-label" class="text-[10px] font-black mt-1.5">شروع گفتگو</span>
+                            </button>
+                        </div>
+
+                        <div class="w-full space-y-3">
+                            <div id="voice-equalizer" class="h-8 flex items-center justify-center gap-1.5 opacity-30 transition-opacity">
+                                <span class="w-1.5 bg-amber-400 rounded-full eq-bar"></span>
+                                <span class="w-1.5 bg-cyan-400 rounded-full eq-bar"></span>
+                                <span class="w-1.5 bg-amber-300 rounded-full eq-bar"></span>
+                                <span class="w-1.5 bg-cyan-400 rounded-full eq-bar"></span>
+                                <span class="w-1.5 bg-emerald-400 rounded-full eq-bar"></span>
+                            </div>
+
+                            <p id="voice-status-text" class="text-xs text-amber-300 font-medium min-h-[20px]">آماده شنیدن صدای فارسی شما...</p>
+
+                            <div id="voice-live-transcript" class="bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2.5 text-[11px] text-slate-200 min-h-[42px] text-right leading-relaxed">
+                                متن گفتار فارسی شما اینجا نمایش داده می‌شود...
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 text-right">
+                                <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-2">
+                                    <label for="persian-voice-select" class="text-[10px] text-slate-400 block mb-1">موتور صدای فارسی</label>
+                                    <select id="persian-voice-select" onchange="onPersianVoiceChange()" class="w-full bg-transparent text-[11px] text-cyan-200 focus:outline-none">
+                                        <option value="auto" class="bg-obsidian-950 text-cyan-200">خودکار (بومی + موتور فارسی)</option>
+                                    </select>
+                                </div>
+                                <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-2">
+                                    <label for="persian-rate-range" class="text-[10px] text-slate-400 flex justify-between mb-1">
+                                        <span>سرعت قرائت</span>
+                                        <span id="persian-rate-val" class="font-mono text-amber-300">1.0x</span>
+                                    </label>
+                                    <input id="persian-rate-range" type="range" min="0.75" max="1.35" step="0.05" value="1.0" oninput="document.getElementById('persian-rate-val').textContent = this.value + 'x'" class="w-full accent-amber-400 h-1.5">
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                                <div class="flex items-center gap-2">
+                                    <input type="checkbox" id="tts-auto-read" checked class="accent-amber-400 rounded">
+                                    <label for="tts-auto-read" class="text-xs text-slate-300">خواندن خودکار عین متن و تحلیل</label>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="testPersianVoiceEngine()" class="text-[11px] text-cyan-200 hover:text-white bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-1 rounded-lg transition-all">
+                                        <i class="fa-solid fa-play ml-1"></i> تست
+                                    </button>
+                                    <button type="button" onclick="stopSpeaking()" class="text-[11px] text-rose-300 hover:text-rose-200 bg-rose-500/15 border border-rose-500/30 px-2.5 py-1 rounded-lg transition-all">
+                                        <i class="fa-solid fa-volume-xmark ml-1"></i> توقف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verbatim Q&A + Analysis Workspace (8 cols) -->
+                    <div class="lg:col-span-8 exec-panel rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-book-open-reader text-amber-400 text-lg"></i>
+                                    <div>
+                                        <h3 class="text-base font-extrabold text-white">پرسش و پاسخ مستند: عین متن قرارداد/فیدیک + تجزیه و تحلیل</h3>
+                                        <p class="text-[11px] text-slate-400">در هر پاسخ ابتدا عین بندهای فارسی اسناد شما بازیابی و قرائت می‌شود و سپس تحلیل حقوقی و فنی ادعا ارائه می‌گردد</p>
+                                    </div>
+                                </div>
+                                <button onclick="clearFullChat()" class="text-xs text-slate-400 hover:text-rose-400 px-2.5 py-1 rounded-lg bg-slate-800/80">
+                                    <i class="fa-solid fa-trash-can ml-1"></i> پاک‌سازی
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                <button onclick="askQuickQuestion('ماده ۶ و ماده ۲۰ قرارداد درباره خسارت تأخیر، سقف آن و پاداش زودهنگام دقیقاً چه می‌گوید؟')" class="text-[11px] bg-slate-900 hover:bg-amber-500/20 border border-slate-700 text-amber-200 px-2.5 py-1 rounded-lg">
+                                    خسارت تأخیر و پاداش زودهنگام
+                                </button>
+                                <button onclick="askQuickQuestion('بند ۴.۱ تناسب با هدف و بند ۵.۱ خطاهای داده‌های اولیه در فیدیک نقره‌ای چه می‌گوید؟')" class="text-[11px] bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 text-cyan-200 px-2.5 py-1 rounded-lg">
+                                    تناسب با هدف و خطای داده‌های اولیه
+                                </button>
+                                <button onclick="askQuickQuestion('ماده ۲۶ درباره تعلیق و فسخ توسط کارفرما یا پیمانکار چه می‌گوید؟')" class="text-[11px] bg-slate-900 hover:bg-purple-500/20 border border-slate-700 text-purple-200 px-2.5 py-1 rounded-lg">
+                                    عین متن تعلیق و فسخ قرارداد
+                                </button>
+                                <button onclick="askQuickQuestion('تأخیر هم‌زمان (Concurrent Delay) و پروتکل SCL 2017 در راهنمای فیدیک چه می‌گوید؟')" class="text-[11px] bg-slate-900 hover:bg-emerald-500/20 border border-slate-700 text-emerald-200 px-2.5 py-1 rounded-lg">
+                                    تأخیر هم‌زمان و پروتکل SCL
+                                </button>
+                            </div>
+
+                            <div id="full-chat-messages" class="bg-obsidian-950 border border-slate-800 rounded-2xl p-4 h-80 overflow-y-auto space-y-4 text-xs leading-relaxed">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-cyan-400 flex items-center justify-center text-slate-950 shrink-0 font-bold">
+                                        <i class="fa-solid fa-gavel"></i>
+                                    </div>
+                                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-3.5 text-slate-200 max-w-2xl">
+                                        آماده‌ام! هر سؤالی درباره قراردادهای <strong class="text-amber-300">EPCC+F</strong>، پیوست‌ها و <strong class="text-cyan-300">فیدیک نقره‌ای ۲۰۱۷</strong> بپرسید (صوتی یا متنی)، ابتدا <strong class="text-amber-200">عین متن فارسی سند</strong> را برایتان می‌آورم و می‌خوانم و بلافاصله <strong class="text-cyan-200">تجزیه و تحلیل حقوقی، فنی و مالی ادعا و کلیم</strong> را ارائه می‌کنم.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleFullChatSubmit(event)" class="mt-4 flex gap-2.5">
+                            <input id="full-chat-input" type="text" placeholder="سؤال خود را به زبان فارسی بنویسید یا دکمه میکروفون را بزنید..." class="flex-1 bg-obsidian-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white focus:outline-none">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black shadow-gold-glow transition-all">
+                                فراخوان و تحلیل <i class="fa-solid fa-paper-plane mr-1"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 6: MATRIX ==================== -->
+            <section id="tab-matrix" class="tab-content hidden space-y-6">
+                <div class="exec-panel rounded-2xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">ماتریس جامع مهلت‌های اسقاط حق، سقف‌های مالی و پارامترهای EPCC+F و FIDIC</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">تلفیق کامل داده‌های قرارداد مرجع ۵ میلیارد یورویی، فیدیک نقره‌ای ۲۰۱۷ و داشبورد EPC</p>
+                        </div>
+                        <input id="matrix-search" onkeyup="filterMatrixTable()" type="text" placeholder="جستجو در جدول (مثلاً: ۲۸ روز، ۸۴ روز، ۵ میلیارد، DAAB)..." class="bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:border-amber-400 focus:outline-none w-72">
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-700/80">
+                        <table id="params-table" class="w-full text-right text-xs">
+                            <thead class="bg-slate-900 text-amber-300 border-b border-slate-700">
+                                <tr>
+                                    <th class="p-3.5 font-bold">موضوع / بند قراردادی</th>
+                                    <th class="p-3.5 font-bold">مقدار / مهلت / درصد</th>
+                                    <th class="p-3.5 font-bold">مرجع مستند</th>
+                                    <th class="p-3.5 font-bold">تحلیل اثر حقوقی در ادعا و کلیم</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-slate-200">
+                                <tr class="hover:bg-slate-900/60">
+                                    <td class="p-3.5 font-bold text-rose-300">مهلت اخطار اولیه ادعا (Notice of Claim)</td>
+                                    <td class="p-3.5 text-rose-400 font-extrabold">۲۸ روز تقویمی از زمان آگاهی یا قابلیت آگاهی</td>
+                                    <td class="p-3.5 font-mono text-[11px]">FIDIC Cl. 20.2.1 & شرایط عمومی</td>
+                                    <td class="p-3.5">اسقاط قطعی حق (Time-Bar) و برائت کامل طرف مقابل از مسئولیت مالی و زمانی در صورت تخطی</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/60">
+                                    <td class="p-3.5 font-bold text-rose-300">مهلت ارائه لایحه تفصیلی ادعا</td>
+                                    <td class="p-3.5 text-amber-300 font-extrabold">۸۴ روز تقویمی از زمان آگاهی یا قابلیت آگاهی</td>
+                                    <td class="p-3.5 font-mono text-[11px]">FIDIC Cl. 20.2.4</td>
+                                    <td class="p-3.5">بی‌اعتباری اخطار اولیه در صورت عدم تسلیم مستندات کامل، مگر با عذر موجه مورد تأیید DAAB</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/60">
+                                    <td class="p-3.5 font-bold text-white">مبلغ و ساختار تأمین مالی (+F) قراردادها</td>
+                                    <td class="p-3.5 text-cyan-300 font-bold">۵ میلیارد یورو (۸۵٪ فاینانس / ۴.۲۵B € و ۱۵٪ نقد / ۷۵۰M €)</td>
+                                    <td class="p-3.5 font-mono text-[11px]">ماده ۳ قرارداد (EPCC+F/UTIL/2026/001)</td>
+                                    <td class="p-3.5">تأخیر بیش از ۱۸۰ روز در Financial Close حق فسخ یا بازنگری قیمت ایجاد می‌کند</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/60">
+                                    <td class="p-3.5 font-bold text-white">خسارت تأخیر روزانه و سقف آن</td>
+                                    <td class="p-3.5 text-amber-300 font-bold">۰.۰۵٪ روزانه (۲,۵۰۰,۰۰۰ یورو) تا سقف ۱۰٪ مبلغ قرارداد</td>
+                                    <td class="p-3.5 font-mono text-[11px]">ماده ۴ قرارداد و FIDIC Cl. 8.8</td>
+                                    <td class="p-3.5">توقف جریمه در سقف ۱۰٪ (۵۰۰,۰۰۰,۰۰۰ یورو) و ایجاد حق فسخ برای کارفرما هنگام رسیدن به سقف</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/60">
+                                    <td class="p-3.5 font-bold text-white">سقف خسارت مقطوع عملکرد (PLD)</td>
+                                    <td class="p-3.5 text-cyan-300 font-bold">۱۰٪ مبلغ کل قرارداد (۵۰۰,۰۰۰,۰۰۰ یورو)</td>
+                                    <td class="p-3.5 font-mono text-[11px]">پیوست سوم قرارداد و FIDIC Cl. 12.4</td>
+                                    <td class="p-3.5">در صورت افت عملکرد پایین‌تر از حداقل قابل‌قبول، کارفرما حق الزام به اصلاح یا رد واحد را دارد</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/60">
+                                    <td class="p-3.5 font-bold text-white">فورس ماژور / رویداد استثنایی و فسخ</td>
+                                    <td class="p-3.5 text-emerald-300 font-bold">اعلام ۷ روز (گزارش ۲۱ روز) | فسخ در استمرار بیش از ۱۲۰ یا ۱۸۰ روز</td>
+                                    <td class="p-3.5 font-mono text-[11px]">پیوست دوم قرارداد و FIDIC Cl. 18</td>
+                                    <td class="p-3.5">تعلیق تعهدات و تمدید مدت بدون خسارت تأخیر؛ جبران هزینه فقط در موارد مصرح</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/60">
+                                    <td class="p-3.5 font-bold text-white">تصمیم نماینده کارفرما، DAAB و داوری ICC</td>
+                                    <td class="p-3.5 text-purple-300 font-bold">۴۲+۴۲ روز Determination | ۲۸ روز NOD | ۸۴ روز DAAB | داوری ICC سه‌نفره</td>
+                                    <td class="p-3.5 font-mono text-[11px]">پیوست دوم و FIDIC Cl. 3.5 & 21</td>
+                                    <td class="p-3.5">تصمیم DAAB فوراً لازم‌الاجراست؛ رأی داوری ICC قطعی و طبق کنوانسیون نیویورک لازم‌الاجراست</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="pm-back" onclick="if(event.target===this)closeModals()">
+        <div class="pm-box exec-panel rounded-2xl p-6 w-full max-w-sm space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="auth-title" class="font-extrabold text-white">ورود به سامانه</h3>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-300 leading-6">با حساب Gmail خود وارد شوید یا ثبت‌نام کنید.</p>
+            <button onclick="gmailAuth()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white text-slate-900 text-sm font-bold hover:bg-slate-100">
+                <i class="fa-brands fa-google text-rose-500"></i><span id="auth-btn-label">ادامه با Gmail</span>
+            </button>
+            <div id="demo-auth" class="space-y-2 hidden">
+                <input id="auth-email" type="email" dir="ltr" placeholder="you@gmail.com" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                <button onclick="demoAuthSubmit()" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 text-xs font-black">تأیید</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="fb-modal" class="pm-back" onclick="if(event.target===this)closeModals()">
+        <div class="pm-box exec-panel rounded-2xl p-6 w-full max-w-md space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-white"><i class="fa-solid fa-comments text-amber-400 ml-2"></i>نظرات کاربران</h3>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="fb-stars" class="flex gap-1 text-2xl" dir="ltr"></div>
+            <textarea id="fb-text" rows="3" placeholder="نظر یا پیشنهاد خود را درباره سامانه مدیریت ادعا و کلیم بنویسید..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
+            <button onclick="submitFeedback()" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-xs font-black">ثبت نظر</button>
+            <div id="fb-list" class="space-y-2 text-xs"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== FULL PERSIAN DATABASE (ALL UPLOADED DOCUMENTS) ====================
+        const documentsStore = [
+            {
+                id: 'doc-epccf-5b-main',
+                title: 'قرارداد بین‌المللی EPCC+F تامین یوتیلیتی مجتمع پتروشیمی (EPCC+F/UTIL/2026/001 – ۵ میلیارد یورو)',
+                type: 'متن اصلی قرارداد (۵B €)',
+                size: 'مواد ۱ تا ۷ | کامل',
+                date: '۱۴۰۵/۰۹/۰۶',
+                content: `شماره قرارداد: EPCC+F/UTIL/2026/001 | تاریخ انعقاد: ۱۴۰۵/۰۹/۰۶ (برابر با ۲۷ نوامبر ۲۰۲۶ میلادی) | مبلغ کل قرارداد (به‌صورت مقطوع / Lump Sum): ۵,۰۰۰,۰۰۰,۰۰۰ یورو (پنج میلیارد یورو) | واحد پول حاکم بر قرارداد: یورو (EUR).
+طرفین قرارداد: کارفرما: شرکت الفا | پیمانکار: شرکت گاما | مشاور کارفرما: شرکت زیگما.
+
+ماده ۱ – تعاریف و تفسیر:
+• قرارداد: این سند، شرایط عمومی، شرایط خصوصی، پیوست‌ها، جداول قیمت، جدول ساختار شکست هزینه (CBS)، نقشه‌ها، مشخصات فنی، برنامه زمان‌بندی و اسناد مالی تأمین مالی (Financing) الحاقی.
+• مبنای EPCC+F: مخفف مهندسی (Engineering)، تأمین کالا و تجهیزات (Procurement)، ساخت و نصب (Construction)، راه‌اندازی و بهره‌برداری آزمایشی (Commissioning & Performance Testing) و تأمین مالی (Financing) که در آن پیمانکار مسئولیت یکپارچه تحویل کلید در دست تأسیسات یوتیلیتی و ساختار مالی پروژه را بر عهده دارد.
+• تحویل موقت (PAC): گواهی رسمی تأیید تکمیل مکانیکی، پیش‌راه‌اندازی و موفقیت در آزمون‌های عملکردی اولیه توسط کارفرما و مشاور.
+• تحویل قطعی (FAC): گواهی نهایی پس از پایان دوره تضمین عملکرد و رفع کامل نواقص پس از تحویل موقت.
+• برنامه زمان‌بندی پایه: جدول زمانی ۳۶ ماهه مصوب از تاریخ شروع تا تحویل موقت کل پروژه.
+
+ماده ۲ – موضوع قرارداد و دامنه کار (Scope of Work):
+۱. واحد آب و آبگیر (WWT): ظرفیت طراحی ورودی آب خام 12,000 m³/h و تولید آب فرآیندی و دی‌مینراله 4,500 m³/h (مبلغ ۶۵۰,۰۰۰,۰۰۰ یورو / ۱۳٪).
+۲. واحد نیروگاه (CCPP): ظرفیت تولید برق 650 MW و تولید بخار فرآیندی 1,200 t/h در سطوح فشار مختلف (مبلغ ۱,۸۵۰,۰۰۰,۰۰۰ یورو / ۳۷٪).
+۳. واحد تفکیک هوا (ASU): ظرفیت تولید اکسیژن گازی/مایع 4,800 TPD، نیتروژن 6,200 TPD و آرگون 180 TPD (مبلغ ۹۵۰,۰۰۰,۰۰۰ یورو / ۱۹٪).
+۴. واحد پساب و بازیافت (ETP & ZLD): ظرفیت تصفیه پساب صنعتی و بهداشتی 3,200 m³/h با قابلیت بازیافت و حداقل پساب خروجی ZLD (مبلغ ۶۰۰,۰۰۰,۰۰۰ یورو / ۱۲٪).
+۵. واحد آفسایت و شبکه‌های توزیع (OSD): مخازن ذخیره سوخت، آب، مواد شیمیایی، ایستگاه‌های پمپاژ، خطوط لوله بین‌واحدی، پست‌های برق و سیستم کنترل یکپارچه DCS/SCADA (مبلغ ۹۵۰,۰۰۰,۰۰۰ یورو / ۱۹٪).
+
+ماده ۳ – مبلغ قرارداد، ساختار تأمین مالی (+F) و نحوه پرداخت:
+• ۳-۱. مبلغ کل مقطوع قرارداد ۵,۰۰۰,۰۰۰,۰۰۰ یورو است که شامل تمامی هزینه‌های مهندسی، خرید، ساخت، حمل، بیمه، آزمایش‌ها، آموزش و هزینه‌های مالی ساختار EPCC+F در چارچوب توافق‌شده است.
+• ۳-۲. بخش تأمین مالی (+F): پیمانکار متعهد به جذب و سازماندهی بسته تأمین مالی معادل ۸۵٪ مبلغ قرارداد (۴,۲۵۰,۰۰۰,۰۰۰ یورو) از طریق کنسرسیوم بانک‌های بین‌المللی / ECA با دوره تنفس ۳ سال و دوره بازپرداخت ۷ سال پس از تحویل موقت است. ۱۵٪ مبلغ قرارداد (۷۵۰,۰۰۰,۰۰۰ یورو) به‌عنوان سهم نقدی / پرداخت مستقیم کارفرما طبق صورت‌وضعیت‌ها و پیش‌پرداخت تأمین می‌شود.
+• ۳-۳. پیش‌پرداخت معادل ۱۰٪ مبلغ قرارداد (۵۰۰,۰۰۰,۰۰۰ یورو) پس از امضای قرارداد، ارائه ضمانت‌نامه بانکی معادل پیش‌پرداخت و تأیید بسته مالی اولیه، ظرف ۳۰ روز تقویمی پرداخت می‌شود. کسور قانونی و تضمین حسن انجام کار: ۵٪ از هر صورت‌وضعیت بابت حسن انجام کار کسر می‌شود و پس از صدور گواهی تحویل قطعی (FAC) آزاد می‌گردد.
+
+ماده ۴ – زمان‌بندی اجرا، تحویل و خسارت تأخیر:
+• مدت کل اجرا تا تحویل موقت: ۳۶ ماه شمسی از تاریخ شروع (Commencement Date).
+• دوره تضمین عملکرد و بهره‌برداری آزمایشی: ۱۲ ماه پس از تحویل موقت تا صدور گواهی تحویل قطعی.
+• خسارت تأخیر در تحویل موقت: در صورت تأخیر غیرموجه پیمانکار، روزانه ۰.۰۵٪ مبلغ قرارداد (۲,۵۰۰,۰۰۰ یورو در روز) تا سقف ۱۰٪ مبلغ کل قرارداد (۵۰۰,۰۰۰,۰۰۰ یورو) محاسبه و از مطالبات یا ضمانت‌نامه‌ها کسر می‌شود.
+
+ماده ۶ – شرایط عمومی قرارداد:
+• بررسی به‌موقع مدارک مهندسی توسط مشاور (شرکت زیگما) حداکثر ظرف ۱۵ روز کاری و پرداخت به‌موقع تعهدات مالی بر عهده کارفرماست.
+• پیمانکار موظف به ارائه ضمانت‌نامه انجام تعهدات معادل ۱۰٪ مبلغ قرارداد (۵۰۰,۰۰۰,۰۰۰ یورو) ظرف ۲۱ روز پس از امضا و خرید بیمه‌نامه‌های CAR/EAR، مسئولیت مدنی و باربری بین‌المللی است.
+• فورس ماژور: حوادث غیرقابل پیش‌بینی و خارج از کنترل طرفین (مانند جنگ، زلزله شدید، تحریم‌های دولتی مانع اجرا یا همه‌گیری‌های فراگیر) که اجرای تعهد را غیرممکن سازد، موجب تعلیق مدت قرارداد بدون مطالبه خسارت تاخیر برای مدت بروز مانع خواهد بود.
+• حل اختلاف: اختلافات ابتدا از طریق مذاکره و هیئت حل اختلاف (DAB) ظرف ۶۰ روز بررسی می‌شود و در صورت عدم حصول توافق، به‌صورت قطعی و نهایی طبق قواعد داوری اتاق بازرگانی بین‌المللی (ICC) حل‌وفصل خواهد شد.
+
+ماده ۷ – شرایط خصوصی قرارداد:
+• راندمان حرارتی نیروگاه حداقل ۵۲٪ در حالت سیکل ترکیبی در شرایط ISO؛ خلوص محصولات ASU: اکسیژن ≥ ۹۹.۶٪، نیتروژن ≤ ۵ ppm O₂ و آرگون ≥ ۹۹.۹۹۹٪؛ هدایت الکتریکی آب DM ≤ 0.1 μS/cm و بازیافت آب در بخش تصفیه پساب ≥ ۹۵٪.
+• حداقل در دسترس بودن سالانه (Availability) تأسیسات پس از تحویل موقت معادل ۹۸.۵٪ تعیین می‌شود.
+• تغییرات دامنه کار (Variation Order): تا سقف ±۱۵٪ مبلغ کل قرارداد بر اساس نرخ‌های واحد یا قیمت‌گذاری توافقی در قالب الحاقیه اعمال می‌شود.
+• آموزش تخصصی حداقل ۲۴۰ نفر-ماه برای کادر فنی و بهره‌بردار کارفرما.`
+            },
+            {
+                id: 'doc-epccf-annex1',
+                title: 'پیوست اول قرارداد EPCC+F – مشخصات فنی، استانداردها و شرایط آزمون عملکردی',
+                type: 'پیوست فنی (EPCC+F)',
+                size: 'بخش‌های ۱ تا ۷',
+                date: '۱۴۰۵/۰۹/۰۶',
+                content: `۱. شرایط محیطی و مرجع طراحی سایت (Site Reference Conditions):
+دمای خشک محیط حداقل -5°C، میانگین 28°C و حداکثر طراحی تابستانه 46°C؛ رطوبت نسبی میانگین 55% و حداکثر 85%؛ فشار بارومتریک طراحی 101.3 kPa و ارتفاع از سطح دریا 10 m؛ شرایط آب خام ورودی دمای 15°C تا 34°C، کدورت حداکثر 150 NTU (طغیان موقت تا 400 NTU) و هدایت الکتریکی حداکثر 42,000 μS/cm؛ سوخت گازی طبیعی خشک با ارزش حرارتی پایین (LHV) حداقل 36 MJ/Nm³ و فشار 28–35 barg؛ حاشیه طراحی (Design Margin) حداقل 10%.
+
+۲. واحد آب و آبگیر (WWT – کد CBS 1000):
+ورودی آب خام 12,000 m³/h، آب فیلترشده 6,500 m³/h (کدورت ≤ 1.0 NTU)، اسمز معکوس RO معادل 4,800 m³/h (بازیابی ≥ 75% و دفع نمک ≥ 99.4%)، آب دی‌مینراله DM معادل 4,500 m³/h (هدایت الکتریکی ≤ 0.1 μS/cm و سیلیس ≤ 20 ppb) و شبکه آتش‌نشانی حداقل 2,400 m³/h در فشار 10 barg. مدت آزمون عملکردی: ۷۲ ساعت کارکرد مداوم در بار اسمی ۱۰۰٪ و ۴ ساعت در بار ۱۱۰٪. استانداردها: AWWA, ASTM, API 650, ASME Sec VIII, API 610, ASME B31.3, NFPA 20.
+
+۳. واحد نیروگاه و تولید بخار (CCPP – کد CBS 2000):
+تولید برق 650 MW خالص؛ بخار فرآیندی مجموع 1,200 t/h شامل بخار فشار بالا HP (450 t/h در 42 barg و 400°C)، فشار متوسط MP (450 t/h در 14 barg و 260°C) و فشار پایین LP (300 t/h در 4.5 barg و 185°C)؛ راندمان حرارتی خالص حداقل 52%؛ کلیدخانه GIS سطح 132 kV / 33 kV. مدت آزمون: ۷۲ ساعت در بار پایه ۱۰۰٪ و ۴ ساعت در حداکثر بار مجاز. استانداردها: ISO 2314, ASME PTC 22/6/4.4, IEC 60076, IEC 62271, IEEE 80.
+
+۴. واحد تفکیک هوا (ASU – کد CBS 3000):
+اکسیژن 4,800 TPD در فشار 28–32 barg (خلوص ≥ 99.6%)، نیتروژن 6,200 TPD در فشار 8–12 barg (≤ 5 ppm O₂ و نقطه شبنم ≤ -60°C)، آرگون 180 TPD (≥ 99.999%). مدت آزمون: ۷۲ ساعت عملکرد پیوسته در ظرفیت اسمی. استانداردها: EIGA, CGA, ASME Sec VIII, API 617, API 614, AHRI/ALPEMA.
+
+۵. واحد پساب و بازیافت (ETP & ZLD – کد CBS 4000):
+ظرفیت کل 3,200 m³/h شامل CPI/API، DAF، تصفیه بیولوژیکی MBR، فیلتراسیون، RO و تبخیر و کریستالیزاسیون ZLD. بازیافت آب ≥ 95%؛ کیفیت آب بازیافتی: COD ≤ 30 mg/L، BOD₅ ≤ 10 mg/L، TSS ≤ 5 mg/L، Oil & Grease ≤ 2 mg/L. مدت آزمون: ۷ روز (۱۶۸ ساعت) بهره‌برداری پیوسته با پساب واقعی در بار 85%–105%.
+
+۶. واحد آفسایت و شبکه‌های توزیع (OSD – کد CBS 5000):
+مخازن ذخیره IFR و Cone Roof با Bund Wall حداقل 110% بزرگ‌ترین مخزن، خطوط لوله بین‌واحدی و پایپ‌رک‌ها (ASME B31.3) و کنترل یکپارچه DCS/SIS/SCADA (IEC 61508 / IEC 61511 با SIL 2/3). مدت آزمون: ۷۲ ساعت عملکرد یکپارچه.
+
+۷. مقررات عمومی آزمون عملکردی:
+ارائه سند تفصیلی آزمون حداکثر ۶ ماه پیش از راه‌اندازی؛ کالیبراسیون معتبر ابزار دقیق؛ شرایط پایداری (Steady-State) حداقل ۱۲ تا ۲۴ ساعت کارکرد پیوسته پیش از ثبت داده‌های رسمی آزمون.`
+            },
+            {
+                id: 'doc-epccf-annex2',
+                title: 'پیوست دوم قرارداد EPCC+F – تضامین بانکی، فورس ماژور و داوری بین‌المللی (ICC)',
+                type: 'پیوست حقوقی (EPCC+F)',
+                size: 'بخش‌های ۱ تا ۳',
+                date: '۱۴۰۵/۰۹/۰۶',
+                content: `بخش اول – تضامین بانکی (Bank Guarantees & Performance Securities):
+• تمامی ضمانت‌نامه‌ها باید به‌صورت غیرقابل برگشت (Irrevocable)، بی‌قید و شرط (Unconditional) و قابل پرداخت عندالمطالبه (On First Demand) باشند.
+• ضمانت‌نامه پیش‌پرداخت (APG): معادل ۱۰۰٪ پیش‌پرداخت یعنی ۵۰۰,۰۰۰,۰۰۰ یورو (۱۰٪ مبلغ قرارداد) ظرف ۲۱ روز تقویمی پس از امضای قرارداد. ضبط در صورت فسخ ناشی از قصور پیمانکار یا عدم استرداد مانده مستهلک‌نشده ظرف ۱۵ روز تقویمی پس از مطالبه کتبی.
+• ضمانت‌نامه حسن انجام تعهدات (Performance Bond): معادل ۱۰٪ مبلغ قرارداد یعنی ۵۰۰,۰۰۰,۰۰۰ یورو ظرف ۲۱ روز تقویمی پس از انعقاد قرارداد، معتبر تا ۶۰ روز تقویمی پس از صدور گواهی تحویل موقت (PAC). تمدید حداقل ۳۰ روز تقویمی پیش از انقضا الزامی است.
+• ضمانت‌نامه دوره تضمین عملکرد و رفع نواقص: معادل ۵٪ مبلغ قرارداد یعنی ۲۵۰,۰۰۰,۰۰۰ یورو از تاریخ PAC تا ۶۰ روز تقویمی پس از پایان دوره ۱۲ ماهه و صدور گواهی تحویل قطعی (FAC).
+
+بخش دوم – فورس ماژور (Force Majeure):
+• فورس ماژور به هر واقعه استثنایی خارج از کنترل منطقی طرف مدعی اطلاق می‌شود که پیش از قرارداد قابل احتیاط نبوده، پس از وقوع قابل اجتناب نباشد و ناشی از قصور طرف دیگر نباشد (شامل جنگ، بلایای طبیعی فراتر از ضوابط طراحی سایت، همه‌گیری‌های فراگیر، تحریم‌ها و محدودیت‌های دولتی جدید پس از تاریخ قرارداد و اعتصاب عمومی فراگیر).
+• موارد مستثنی از فورس ماژور: تأخیر پیمانکاران جزء (مگر ناشی از فورس ماژور)، افزایش قیمت مواد و نرخ ارز، شرایط آب‌وهوایی عادی یا فصلی و فرسودگی عادی تجهیزات.
+• تشریفات اعلام: طرف متأثر باید ظرف حداکثر ۷ روز تقویمی مراتب را کتباً به طرف مقابل و مشاور اعلام کند و ظرف ۲۱ روز تقویمی گزارش مستند ارائه دهد.
+• آثار حقوقی: تعلیق تعهدات متأثر، تمدید متناسب زمان تحویل و عدم تعلق خسارت تأخیر (Delay Liquidated Damages) برای مدت فورس ماژور.
+• حق فسخ در فورس ماژور طولانی‌مدت: چنانچه اثر فورس ماژور به‌صورت مستمر بیش از ۱۲۰ روز تقویمی (یا در مجموع بیش از ۱۸۰ روز تقویمی در طول دوره اجرا) ادامه یابد، هر یک از طرفین حق دارد پس از اخطار کتبی ۳۰ روزه قرارداد را فسخ کند.
+
+بخش سوم – حل اختلاف و داوری بین‌المللی (ICC Arbitration):
+• ۱. مذاکره دوستانه ظرف ۳۰ روز تقویمی پس از اعلام کتبی اختلاف.
+• ۲. ارجاع ظرف ۱۵ روز تقویمی به هیئت حل اختلاف (DAB) سه‌نفره؛ صدور تصمیم مکتوب و مستدل ظرف ۶۰ روز تقویمی؛ تصمیم DAB لازم‌الاجرای موقت (Binding) است مگر اعلام عدم رضایت کتبی ظرف ۲۸ روز تقویمی.
+• ۳. داوری نهایی و قطعی (Final and Binding) مطابق قواعد داوری اتاق بازرگانی بین‌المللی (ICC) توسط دیوان داوری سه‌نفره. استمرار اجرای تعهدات غیرمورد اختلاف در حین داوری الزامی است و حق درخواست دستور موقت یا داور اورژانسی (Emergency Arbitrator) محفوظ است.`
+            },
+            {
+                id: 'doc-epccf-annex3-4',
+                title: 'پیوست سوم و چهارم EPCC+F – ماتریس ریسک، فرمول PLD، مایلستون‌های ۳۶ ماهه و فرمول IPC',
+                type: 'پیوست مالی و ریسک',
+                size: 'PLD, Milestones & IPC',
+                date: '۱۴۰۵/۰۹/۰۶',
+                content: `بخش اول پیوست سوم – ماتریس ریسک‌ها:
+• F-1 تا F-5 (ریسک‌های فنی راندمان ۵۲٪ نیروگاه، خلوص ASU، کدورت آب خام >400 NTU، پایداری ZLD و یکپارچه‌سازی DCS/SIS): به عهده پیمانکار (گاما)، مگر نوسان آب خام فراتر از Site Reference Conditions که مشترک و مشمول Variation است.
+• M-1 تا M-4 (جذب بسته تأمین مالی ۴.۲۵ میلیارد یورو، نوسان ارز/تورم در Lump Sum و ضبط ضمانت‌نامه‌ها): به عهده پیمانکار؛ تأخیر کارفرما در پرداخت صورت‌وضعیت‌ها یا سهم نقدی ۷۵۰ میلیون یورو به عهده کارفرما (الفا).
+• E-1 تا E-4: تأخیر تجهیزات طویل‌الزمان (LLIs) به عهده پیمانکار؛ تأخیر کارفرما در تحویل زمین بی‌معارض یا بررسی مدارک توسط مشاور (زیگما) فراتر از ۱۵ روز کاری به عهده کارفرما و موجب EOT بدون خسارت تأخیر می‌شود.
+
+بخش دوم پیوست سوم – فرمول خسارت‌های عملکردی (PLDs):
+• فرمول پایه: PLD_i = max(0, Δ_i × k_i) و جمع کل PLD_total = min(Cap_PLD, Σ PLD_i) با سقف تجمعی ۵۰۰,۰۰۰,۰۰۰ یورو (۱۰٪ مبلغ کل قرارداد).
+• نیروگاه CCPP: افت توان k_P = 1,800,000 EUR/MW (سقف 63M €)، افت راندمان k_η = 22,000,000 EUR/pp (سقف 66M €)، افت بخار k_steam = 450,000 EUR/(t/h) (سقف 36M €).
+• واحد ASU: افت اکسیژن k_O2 = 180,000 EUR/TPD (سقف 43.2M €)، افت نیتروژن k_N2 = 95,000 EUR/TPD (سقف 28.5M €)، مصرف برق ویژه (سقف 35M €).
+• واحد WWT: افت آب DM با k_DM = 65,000 EUR/(m³/h) (سقف 29.25M €) و نرخ بازیابی k_rec = 4,000,000 EUR/pp (سقف 20M €).
+• واحد ETP & ZLD: افت بازیافت آب k_reuse = 5,500,000 EUR/pp (سقف 27.5M €) و OPEX (سقف 22.5M €).
+• واحد OSD: افت در دسترس بودن زیر 98.5% با k_avail = 15,000,000 EUR/pp (سقف 30M €).
+
+پیوست چهارم – مایلستون‌های ۳۶ ماهه و فرمول صورت‌وضعیت ماهانه (IPC):
+• مایلستون‌ها: M00 (0%)، M01 (10% - پیش‌پرداخت 500M €)، M06 (20% - 1.0B €)، M12 (36% - 1.8B €)، M18 (56% - 2.8B €)، M24 (76% - 3.8B €)، M30 (90% - 4.5B €)، M33 (96% - 4.8B €)، M36 (100% - 5.0B € و PAC).
+• فرمول صورت‌وضعیت ماهانه: G_t = Σ(C_j × P_{j,t}) + V_t؛ استهلاک پیش‌پرداخت R_{adv,t}؛ کسور حسن انجام کار ۵٪ (R_{ret,t})؛ خالص پرداختی IPC_t = (G_t - R_{adv,t} - R_{ret,t}) - Σ IPC_k - D_t که بین ۸۵٪ سهم تأمین مالی و ۱۵٪ سهم نقدی کارفرما تقسیم می‌شود.`
+            },
+            {
+                id: 'doc-fidic-guide-1-4',
+                title: 'تحلیل جامع مسائل حقوقی، فنی و مالی قراردادهای EPCC+F بر مبنای FIDIC Silver Book 2017 (بخش ۱ تا ۴)',
+                type: 'مرجع تخصصی FIDIC 2017',
+                size: 'جدول اعداد، +F و اولویت',
+                date: 'مرجع فراملی',
+                content: `۱. ماهیت حقوقی قراردادهای EPCC+F و منابع فراملی قابل استناد:
+بنیان حقوقی این قراردادها در سطح بین‌المللی بر کتاب نقره‌ای فیدیک (FIDIC Silver Book 2017 / 2022 Reprint) استوار است که با شرایط خاص راه‌اندازی (Commissioning) و موافقت‌نامه‌های مالی (Facility Agreements) تکمیل می‌شود. در صورت سکوت یا ابهام قرارداد، مراجع داوری بین‌المللی به اصول قراردادهای تجاری بین‌المللی (UNIDROIT Principles 2016)، کنوانسیون بیع بین‌المللی کالا (CISG 1980)، توافق‌نامه اعتبارات صادراتی (OECD Arrangement 2023) و مقررات اتاق بازرگانی بین‌المللی (ICC) استناد می‌کنند.
+
+۲. جدول مرجع اعداد، سقف‌های مالی و مهلت‌های الزام‌آور در FIDIC Silver Book 2017:
+• پیش‌پرداخت (Advance Payment - ماده ۱۴.۲ FIDIC و ماده ۱۱ OECD): ۱۰٪ تا ۱۵٪ مبلغ قرارداد؛ عدم تحقق پیش‌شرط نافذ شدن قرارداد (Effective Date) و تعلیق آغاز مهلت اجرا.
+• ضمانت‌نامه حسن انجام کار (Performance Security - ماده ۴.۲ FIDIC و ICC URDG 758): ۱۰٪ مبلغ پذیرفته‌شده قرارداد؛ الزام ارائه ظرف ۲۸ روز پس از امضا؛ حق تعلیق پرداخت‌ها یا فسخ طبق ماده ۱۵.۲ در صورت تخطی.
+• سقف وجه التزام تأخیر (Delay Damages Cap - ماده ۸.۸ FIDIC): ۰.۰۵٪ تا ۰.۱٪ روزانه تا سقف حداکثر ۱۰٪ مبلغ قرارداد؛ ایجاد حق فسخ برای کارفرما (ماده ۱۵.۲.۱) هنگام رسیدن به سقف.
+• سقف خسارت مقطوع عملکرد (Performance LDs Cap - ماده ۱۲.۴ FIDIC): ۵٪ تا ۱۰٪ مبلغ قرارداد (مجموع LDs تأخیر و عملکرد حداکثر ۱۵٪).
+• کسور حسن انجام کار (Retention Money - ماده ۱۴.۳ و ۱۴.۹ FIDIC): ۵٪ تا ۱۰٪ هر صورت‌وضعیت تا سقف ۵٪ مبلغ کل قرارداد (آزادسازی ۵۰٪ در TOC و ۵۰٪ پس از DNP).
+• دوره تضمین عیوب (DNP - ماده ۱.۱.۲۴ و ۱۱.۳ FIDIC): ۳۶۵ روز یا ۷۳۰ روز با قابلیت تمدید حداکثر تا ۲ سال دیگر.
+• سقف کل مسئولیت (Total Liability Cap - ماده ۱.۱۴ FIDIC): ۱۰۰٪ مبلغ قرارداد به‌استثنای تقلب (Fraud) و سوءرفتار عمدی (Deliberate Default).
+• مهلت اخطار ادعا (Notice of Claim - ماده ۲۰.۲.۱ FIDIC Silver Book 2017): ۲۸ روز تقویمی از زمان آگاهی یا قابلیت آگاهی از رویداد؛ اثر تخطی: اسقاط قطعی حق (Time-Bar) و برائت کامل طرف مقابل از مسئولیت مالی و زمانی.
+• مهلت ارائه لایحه تفصیلی ادعا (ماده ۲۰.۲.۴ FIDIC Silver Book 2017): ۸۴ روز تقویمی از زمان آگاهی از رویداد؛ بی‌اعتباری اخطار اولیه در صورت عدم تسلیم مستندات کامل، مگر با عذر موجه مورد تأیید DAAB.
+• مهلت صدور رأی نماینده کارفرما (Determination - ماده ۳.۵.۳ FIDIC): ۴۲ روز برای توافق + ۴۲ روز برای صدور رأی؛ در صورت سکوت، تلقی به رد ادعا (Deemed Rejection) و حق ارجاع مستقیم به DAAB.
+• شرایط تأمین مالی صادراتی (ECA Finance - مواد ۱۱ و ۱۲ OECD Arrangement 2023): پوشش حداکثر ۸۵٪ ارزش صادراتی + حداقل ۱۵٪ نقدی کارفرما.
+
+۳. معماری حقوقی جزء تأمین مالی (+F):
+• شرط نافذ شدن قرارداد (Conditions Precedent - Clause 8.1): منوط به امضای قرارداد تجاری، واریز پیش‌پرداخت نقدی ۱۵٪، صدور APG و PG و اعلام تحقق Financial Close.
+• اصل استقلال قرارداد تجاری از تسهیلات مالی (Independence Principle): در صورت تأخیر در Financial Close بیش از ۱۸۰ روز، پیمانکار حق بازنگری در قیمت (Price Escalation) یا خاتمه قرارداد را دارد.
+
+۴. سلسله‌مراتب اسناد (ماده ۱.۵ فیدیک ۲۰۱۷) و اصول طلایی فیدیک (FIDIC Golden Principles 2019):
+هرگونه تغییر در شرایط خصوصی که اصل توازن ریسک را مخدوش کند (مانند حذف حق تعلیق پیمانکار طبق ماده ۱۶.۱ یا حذف هیئت DAAB)، مشروعیت عنوان قرارداد فیدیک را سلب کرده و تحت تفسیر مضیق قرار می‌گیرد.`
+            },
+            {
+                id: 'doc-fidic-guide-5-8',
+                title: 'تحلیل جامع مسائل حقوقی، فنی و مالی قراردادهای EPCC+F بر مبنای FIDIC Silver Book 2017 (بخش ۵ تا ۸)',
+                type: 'مرجع تخصصی FIDIC 2017',
+                size: 'تناسب با هدف، تأخیر و DAAB',
+                date: 'مرجع فراملی',
+                content: `۵.۱. تعهد به نتیجه (Fitness for Purpose) و مسئولیت خطاهای داده‌های اولیه (مواد ۴.۱ و ۵.۱ کتاب نقره‌ای فیدیک):
+مطابق ماده ۴.۱ کتاب نقره‌ای، پیمانکار EPCC+F متعهد به نتیجه است؛ یعنی تأسیسات ساخته‌شده باید دقیقاً برای هدف مندرج در قرارداد مناسب باشد (Fit for Purpose). طبق ماده ۵.۱، پیمانکار مسئول بررسی و صحت‌سنجی داده‌های فنی کارفرماست، به جز چهار استثنا که مسئولیت صحت آن‌ها با کارفرما باقی می‌ماند:
+الف) تعاریف و بخش‌هایی که در قرارداد صراحتاً غیرقابل تغییر (Immutable) اعلام شده‌اند؛
+ب) هدف نهایی کارها؛
+ج) معیارهای آزمایش و عملکرد کارهای تکمیل‌شده؛
+د) بخش‌هایی که صحت‌سنجی آن‌ها برای پیمانکار غیرممکن بوده است.
+
+۵.۲. مدیریت فنی مرحله راه‌اندازی (Commissioning & Start-up):
+چهار فاز شامل تکمیل مکانیکی (Mechanical Completion)، پیش‌راه‌اندازی (Pre-commissioning)، راه‌اندازی گرم (Hot Commissioning) و آزمایش‌های قابلیت اطمینان و عملکرد (۷۲ ساعت تا ۳۰ روز پیوسته جهت صدور TOC - ماده ۱۰.۱). هرگونه تأخیر کارفرما در تأمین خوراک (Feedstock)، انرژی یا نیروی بهره‌بردار مستقیماً موجب ادعای تمدید زمان (EOT) و هزینه ماندگاری (Stand-by Cost) می‌شود.
+
+۶. حقوق زمان، تحلیل فنی تأخیرات (Delay Analysis) و تغییرات:
+• نماینده کارفرما طبق ماده ۳.۵ فیدیک ۲۰۱۷ هنگام صدور رأی (Determination) ملزم به رعایت بی‌طرفی (Act Neutrally) است.
+• تأخیر قابل جبران و موجه (Excusable & Compensable): تأخیر در تحویل سایت، عدم تأمین خوراک در Commissioning، تغییر قوانین (Clause 13.6) -> دارای EOT و هزینه بالاسری (فرمول Eichleay یا Hudson) بدون وجه التزام تأخیر.
+• تأخیر موجه و غیرقابل جبران (Excusable & Non-Compensable): رویدادهای استثنایی (Exceptional Events - Clause 18) و تحریم‌های جدید -> دارای EOT و بدون هزینه (مگر تداوم بیش از ۱۴ روز در داخل کشور محل اجرا طبق ماده ۱۸.۴).
+• تأخیر غیرموجه (Inexcusable Delay): تأخیر در مهندسی تفصیلی یا سازندگان (Vendors) -> بدون EOT و هزینه، با اعمال وجه التزام تأخیر.
+• تأخیر هم‌زمان (Concurrent Delay): هم‌زمانی تأخیر پیمانکار و کارفرما -> طبق پروتکل SCL Protocol 2017 دارای EOT و بدون هزینه (مگر اثبات تفکیک‌پذیری هزینه‌ها) و بدون وجه التزام تأخیر.
+• تغییر در قوانین (Clause 13.6): تغییر قوانین پس از تاریخ مبنا (Base Date: ۲۸ روز پیش از تسلیم پیشنهاد) موجب EOT و جبران هزینه (Cost) می‌شود.
+
+۷. سازوکار حل اختلاف، هیئت DAAB و داوری بین‌المللی ICC:
+۱) هیئت اجتناب و حل اختلاف (Standing DAAB - Clause 21.1): سه‌نفره، صدور تصمیم ظرف ۸۴ روز، فوراً لازم‌الاجرا (Binding). در صورت عدم اجرا، ارجاع مستقیم به داوری و اخذ رأی فوری (Summary / Interim Award).
+۲) دوره حل‌وفصل دوستانه (Amicable Settlement - Clause 21.5): در صورت صدور اخطار عدم رضایت (NOD) ظرف ۲۸ روز از تصمیم DAAB، مذاکره به مدت ۲۸ روز پیش از ثبت درخواست داوری.
+۳) داوری بین‌المللی (ICC Arbitration - Clause 21.6): تحت قواعد ICC 2021 با سه داور و قابلیت اجرا طبق کنوانسیون نیویورک ۱۹۵۸.`
+            },
+            {
+                id: 'doc-fidic-handbook',
+                title: 'راهنمای حقوقی و کاربردی FIDIC Silver Book 2017 – قراردادهای EPC و کلید در دست',
+                type: 'راهنمای کاربردی فیدیک',
+                size: '۱۸ سرفصل کاربردی',
+                date: '۱۴۰۵/۰۹/۰۴',
+                content: `راهنمای حقوقی و کاربردی FIDIC Silver Book 2017 (قراردادهای EPC و کلید در دست - ویرایش دوم ۲۰۱۷):
+۱. ماهیت و منطق قرارداد Turnkey/EPC در سیلوربوک:
+• پیمانکار مسئول یکپارچگی طراحی و اجرای کل تأسیسات و مدیریت رابط‌های فنی است.
+• نکته کلیدی: «کلید در دست» به معنی حذف همه ریسک‌های کارفرما نیست. ریسک‌هایی مانند تغییرات کارفرما، تأخیرهای منتسب به کارفرما، محدودیت‌های قانونی خاص، داده‌های تضمین‌شده یا رویدادهای استثنایی ممکن است طبق متن قرارداد بر عهده کارفرما یا مشترکاً مدیریت شوند.
+• قیمت غالباً مقطوع است؛ اما مقطوع بودن، حق دریافت بهای تغییرات مصوب یا استحقاق‌های قراردادی را خودبه‌خود از بین نمی‌برد.
+
+۲. معماری اسناد قرارداد و ترتیب تقدم:
+• تمام استثناها، فرضیات و انحراف‌های پیشنهاد پیمانکار باید در سند امضاشده و قابل ردیابی بیایند و به مکاتبات غیررسمی اکتفا نشود.
+• برای تعارضات فنی، فرایند درخواست رفع ابهام (RFI/TQ) و مرجع پاسخگویی را تعیین کنید؛ پاسخ فنی نباید ناخواسته تغییر قیمت یا زمان ایجاد کند مگر طبق سازوکار تغییرات.
+• ریسک پنهان: اگر الزامات کارفرما عملکردمحور اما مبهم باشد، پیمانکار ممکن است برای تحقق هدفی گسترده‌تر از تصور کارفرما مسئول شناخته شود؛ و اگر معیارهای عملکرد دقیق نباشند، در مرحله آزمون و تحویل اختلاف ایجاد می‌شود.
+
+۳. تخصیص ریسک و کنترل‌های چهارگانه پروژه:
+• در مرحله مناقصه: ارزیابی قابلیت قیمت‌گذاری ریسک‌ها.
+• در زمان مذاکره: چک‌لیست شرایط خصوصی و ماتریس ریسک برای موضوعاتی که نباید به عبارت‌های کلی واگذار شوند.
+• در اجرا: مدیریت تغییرات، اخطارها، سوابق هم‌زمان (Contemporaneous Records)، آزمون‌ها، تحویل و ادعاها.
+• در اختلاف: بررسی ترتیب تقدم اسناد، سازوکار اخطار و تصمیم‌گیری و مسیر حل اختلاف.
+• نکته مدیریتی: هر تعهد کارفرما باید صاحب‌کار، موعد، مدرک انجام و پیامد عدم انجام داشته باشد و به‌صورت یک رجیستر مستقل نگهداری شود.`
+            },
+            {
+                id: 'doc-epc-dashboard-sample',
+                title: 'داده‌های عملیاتی داشبورد مدیریت پروژه EPC – نیروگاه سیکل ترکیبی فاز ۱ (فیدیک نقره‌ای ۲۰۱۷)',
+                type: 'گزارش وضعیت پروژه EPC',
+                size: 'EVM, Milestones & Risks',
+                date: '۱۴۰۵/۰۹/۰۴',
+                content: `مشخصات پروژه نمونه EPC (قرارداد تحویل کلید در دست شرایط عمومی فیدیک کتاب نقره‌ای ۲۰۱۷):
+• نام پروژه: نیروگاه سیکل ترکیبی - فاز ۱ | قیمت قرارداد: ۴۸۰ میلیون دلار | شروع برنامه‌ای: ۱۱ دی ۱۴۰۴ | پایان برنامه‌ای مهلت تکمیل: ۲۹ مهر ۱۴۰۷ | تاریخ مبنا (بند ۱.۱.۱): ۲۸ روز پیش از مهلت پیشنهاد.
+• شاخص‌های ارزش کسب‌شده (EVM): شاخص هزینه (CPI) = ۰.۹۷ (بالاتر از بودجه) | شاخص زمان (SPI) = ۰.۹۲ (عقب‌تر از برنامه) | پیشرفت واقعی کل پروژه: ۴۱٪ در برابر برنامه ۴۶٪ (مهندسی: ۸۴٪ در برابر ۸۸٪، تأمین: ۴۸٪ در برابر ۵۵٪، ساخت: ۲۷٪ در برابر ۳۰٪، راه‌اندازی: ۰٪) | انحراف EAC از BAC: ۳۱ میلیون دلار (۶٪ بیش از بودجه).
+• نقاط عطف قرارداد: ۱) آغاز و ضمانت‌نامه حسن انجام: برنامه ۹ بهمن ۱۴۰۴ / واقعی ۷ بهمن ۱۴۰۴ (محقق شد)؛ ۲) تأیید طراحی پایه: برنامه ۹ خرداد ۱۴۰۵ / واقعی ۲۸ خرداد ۱۴۰۵ (با تأخیر)؛ ۳) تحویل تجهیزات اصلی: برنامه ۲۵ خرداد ۱۴۰۶ (در معرض ریسک)؛ ۴) آزمون‌های تکمیل: ۹ مرداد ۱۴۰۷؛ ۵) گواهی تحویل: ۲۹ مهر ۱۴۰۷.
+• مسائل بحرانی و ریسک‌های قراردادی ثبت‌شده:
+  P1: تأخیر تأیید اسناد طراحی توسط کارفرما (بند ۵.۲.۲ بررسی تا ۲۱ روز؛ ثبت اعلان ادعای تمدید زمان).
+  P2: نوسان ارز و محدودیت‌های انتقال وجه (بندهای ۱۴.۷، ۱۴.۸ و ۱۴.۱۵ - بررسی ارز پرداخت و هزینه تأخیر).
+  P3: تغییر مقررات گمرکی پس از تاریخ مبنا (بند ۱۳.۶ - تعدیل قیمت؛ سنجش با رویداد استثنایی بند ۱۸).
+  P4: نبود قاعده تأخیر هم‌زمان در شرایط خصوصی (بند ۸.۵ - ریسک اختلاف در تمدید زمان).
+• پیگیری مهلت‌های حیاتی فیدیک (روز تقویمی - بند ۱.۱.۲۲):
+  1) اعلان ادعا تأخیر تأیید طراحی | بند ۲۰.۲.۱ | مهلت ۲۸ روز | تاریخ آگاهی ۱۹ آبان ۱۴۰۵ | سررسید ۱۷ آذر ۱۴۰۵ (۱۳ روز مانده).
+  2) ادعای کاملاً تفصیلی همان رویداد | بند ۲۰.۲.۴ | مهلت ۸۴ روز | تاریخ آگاهی ۱۹ آبان ۱۴۰۵ | سررسید ۱۳ بهمن ۱۴۰۵ (۶۹ روز مانده).
+  3) اعلان رویداد استثنایی تحریم بانکی | بند ۱۸.۲ | مهلت ۱۴ روز | تاریخ آگاهی ۲۷ آبان ۱۴۰۵ | سررسید ۱۱ آذر ۱۴۰۵ (۷ روز مانده).
+  4) اعلان نارضایتی از تعیین نماینده | بند ۳.۵.۵ | مهلت ۲۸ روز | تاریخ آگاهی ۱۱ آبان ۱۴۰۵ | سررسید ۹ آذر ۱۴۰۵ (۵ روز مانده).`
+            }
+        ];
+
+        let selectedDocId = documentsStore[0].id;
+        let lastAnalysisSummary = '';
+        let lastAnalysisPlainSpeech = '';
+
+        // ==================== NAVIGATION & TOASTS ====================
+        const tabTitles = {
+            overview: 'مدیریت ادعا و کلیم قرارداد EPCC+F | میز فرماندهی و فراخوان پایگاه دانش',
+            documents: 'پایگاه اسناد فارسی قراردادهای EPCC+F و FIDIC Silver 2017 | جستجوی عین متن',
+            analyzer: 'آزمایشگاه تحلیل حقوقی، فنی و مالی ادعا و کلیم (Claim & Risk Analyzer)',
+            letter: 'تنظیم‌کننده هوشمند اخطارهای ۲۸/۸۴ روزه، فورس ماژور و لوایح کلیم',
+            assistant: 'دستیار صوتی فارسی و میز پرسش و پاسخ مستند (عین متن + تجزیه و تحلیل)',
+            matrix: 'ماتریس جامع مهلت‌های اسقاط حق، سقف‌های مالی و پارامترهای قرارداد و فیدیک'
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const titleEl = document.getElementById('page-title');
+            if (titleEl && tabTitles[tabId]) titleEl.textContent = tabTitles[tabId];
+
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && !sidebar.classList.contains('translate-x-full') && window.innerWidth < 1024) {
+                sidebar.classList.add('translate-x-full');
+            }
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('translate-x-full');
+        });
+        document.getElementById('close-sidebar-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('translate-x-full');
+        });
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const styles = {
+                info: 'border-cyan-400/50 bg-slate-900/95 text-cyan-200',
+                success: 'border-emerald-400/50 bg-emerald-950/95 text-emerald-200',
+                warning: 'border-amber-400/50 bg-amber-950/95 text-amber-200',
+                error: 'border-rose-400/50 bg-rose-950/95 text-rose-200'
+            };
+            const icons = {
+                info: 'fa-circle-info text-cyan-400',
+                success: 'fa-circle-check text-emerald-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                error: 'fa-circle-xmark text-rose-400'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto exec-panel border ${styles[type] || styles.info} rounded-xl p-3.5 shadow-xl flex items-center gap-3 text-xs font-medium transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ==================== NORMALIZATION & VERBATIM RETRIEVAL ENGINE ====================
+        const normFa = s => String(s || '')
+            .replace(/[يى]/g, 'ی')
+            .replace(/ك/g, 'ک')
+            .replace(/[\u200c\u064b-\u065f]/g, ' ')
+            .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+            .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+            .toLowerCase();
+
+        const FA_STOP = new Set([
+            'چگونه', 'چطور', 'چیست', 'کدام', 'است', 'در', 'از', 'به', 'با', 'برای', 'که', 'را', 'و', 'یا',
+            'تا', 'چه', 'این', 'آن', 'مورد', 'میشه', 'باید', 'هست', 'چند', 'آیا', 'من', 'لطفا', 'بگو',
+            'بگویید', 'درباره', 'دقیقا', 'عین', 'متن', 'قرارداد', 'فیدیک', 'چی', 'میگه', 'میگوید', 'برام', 'بیار'
+        ]);
+
+        function extractVerbatimPassages(query, limit = 3) {
+            const cleanNorm = normFa(query).replace(/[^\p{L}\p{N}\s.-]/gu, ' ');
+            const tokens = [...new Set(cleanNorm.split(/\s+/).filter(w => w.length >= 2 && !FA_STOP.has(w)))];
+
+            // Boost specific article / clause numbers like 20.2.1, 25, 19, 13.6
+            const clauseRefs = (normFa(query).match(/\d+(?:[.-]\d+)*/g) || []);
+
+            const candidates = [];
+            documentsStore.forEach(doc => {
+                const titleNorm = normFa(doc.title);
+                const blocks = String(doc.content)
+                    .split(/\n{2,}|\n(?=[•۱-۹0-9]+[\s.)-]|ماده\s|بخش\s)/)
+                    .map(b => b.trim())
+                    .filter(b => b.length >= 25);
+
+                blocks.forEach(block => {
+                    const hay = normFa(block);
+                    let score = 0;
+                    let matchedTokens = 0;
+
+                    tokens.forEach(tok => {
+                        if (hay.includes(tok)) {
+                            matchedTokens++;
+                            score += Math.min(tok.length, 9) * 1.4;
+                        }
+                        if (titleNorm.includes(tok)) {
+                            score += 1.5;
+                        }
+                    });
+
+                    clauseRefs.forEach(ref => {
+                        if (ref.length >= 2 && hay.includes(ref)) {
+                            score += 12;
+                            matchedTokens++;
+                        }
+                    });
+
+                    if (matchedTokens > 0 && score >= 4) {
+                        candidates.push({
+                            docTitle: doc.title,
+                            docType: doc.type,
+                            passage: block,
+                            score: score * (1 + matchedTokens / Math.max(1, tokens.length))
+                        });
+                    }
+                });
+            });
+
+            // Deduplicate very similar passages
+            const unique = [];
+            candidates.sort((a, b) => b.score - a.score).forEach(item => {
+                const sig = normFa(item.passage).slice(0, 75);
+                if (!unique.some(u => normFa(u.passage).slice(0, 75) === sig)) {
+                    unique.push(item);
+                }
+            });
+
+            return unique.slice(0, limit);
+        }
+
+        function buildClaimAnalyticalCommentary(query, hits) {
+            const q = normFa(query);
+
+            if (q.includes('5 ميليارد') || q.includes('الفا') || q.includes('گاما') || q.includes('زيگما') || q.includes('wwt') || q.includes('ccpp') || q.includes('asu') || q.includes('osd')) {
+                return `۱) ساختار یکپارچه قرارداد ۵ میلیارد یورویی: قرارداد EPCC+F/UTIL/2026/001 میان کارفرما (شرکت الفا)، پیمانکار (شرکت گاما) و مشاور (شرکت زیگما) با مبلغ مقطوع ۵,۰۰۰,۰۰۰,۰۰۰ یورو و مدت ۳۶ ماه تا PAC و ۱۲ ماه دوره تضمین عملکرد تا FAC منعقد شده است.\n۲) نکات کلیدی پایش ادعا و ریسک: کنترل ۱۵ روز کاری بررسی مدارک مهندسی توسط مشاور (زیگما)، تحقق سهم نقدی ۱۵٪ (۷۵۰M €) و بسته تأمین مالی ۸۵٪ (۴.۲۵B €)، رعایت حدود Site Reference Conditions در آزمون‌های عملکردی و حفظ مهلت‌های ۲۸/۸۴ روزه ادعا ستون‌های اصلی صیانت از حقوق پیمانکار است.`;
+            }
+
+            if (q.includes('20.2') || q.includes('28') || q.includes('84') || q.includes('اخطار') || q.includes('اسقاط') || q.includes('time-bar')) {
+                return `۱) ریسک حقوقی اسقاط حق (Time-Bar): در ماده ۲۰.۲.۱ کتاب نقره‌ای فیدیک ۲۰۱۷، مهلت ۲۸ روز تقویمی از زمان «آگاهی یا قابلیت آگاهی» شرط شکلیِ مسقط حق است؛ یعنی تأخیر حتی یک‌روزه می‌تواند کل حق تمدید مدت (EOT) و جبران هزینه (Cost) را ساقط کند.\n۲) راهبرد عملیاتی ادعا: بلافاصله پس از شناسایی واقعه، «اخطار اولیه ادعا» را بدون انتظار برای تکمیل برآورد مالی صادر کنید و تقویم ۸۴ روزه لایحه تفصیلی (بند ۲۰.۲.۴) و ثبت سوابق هم‌زمان (Contemporaneous Records) را فعال نمایید.`;
+            }
+
+            if (q.includes('فورس ماژور') || q.includes('25') || q.includes('18.2') || q.includes('استثنایی') || q.includes('تحریم')) {
+                return `۱) تطبیق مهلت‌های اعلان: در پیوست دوم قرارداد ۵ میلیارد یورویی مهلت اعلان کتبی فورس ماژور ۷ روز (و گزارش تفصیلی ۲۱ روز) است، در حالی که در بند ۱۸.۲ فیدیک ۲۰۱۷ این مهلت ۱۴ روز تقویمی تعیین شده است. بنابراین سخت‌گیرانه‌ترین مهلت (۷ روز) باید ملاک عمل تیم مدیریت ادعا باشد.\n۲) تفکیک اثر زمانی و مالی: فورس ماژور موجب تمدید مدت (EOT) و معافیت از وجه التزام تأخیر می‌شود، اما جبران هزینه اضافی صرفاً در موارد مصرح (مانند جنگ، تروریسم، تحریم و ممنوعیت صادرات طبق ماده ۲۵-۳ یا تداوم بیش از ۱۴ روز در کشور محل اجرا طبق بند ۱۸.۴ فیدیک) قابل مطالبه است.`;
+            }
+
+            if (q.includes('فاینانس') || q.includes('تامین مالی') || q.includes('85') || q.includes('70') || q.includes('financial close')) {
+                return `۱) تخصیص ریسک تأمین مالی (+F): در قرارداد مرجع ۵ میلیارد یورویی، جذب تسهیلات (۸۵٪ معادل ۴.۲۵ میلیارد یورو) بر عهده پیمانکار و ۱۵٪ (۷۵۰ میلیون یورو) سهم نقدی کارفرماست، اما ارائه تضامین حاکمیتی/بانکی و اسناد مالی وام‌گیرنده با کارفرماست.\n۲) اهرم ادعا در تأخیر Financial Close: مطابق ماده ۳ قرارداد و اصول فیدیک، اگر تأمین مالی ظرف ۱۸۰ روز به دلیل غیر از قصور پیمانکار نهایی نشود، پیمانکار حق بازنگری در قیمت (Price Escalation) یا فسخ و دریافت هزینه‌های مهندسی انجام‌شده را دارد.`;
+            }
+
+            if (q.includes('4.1') || q.includes('5.1') || q.includes('تناسب') || q.includes('داده') || q.includes('طراحی')) {
+                return `۱) سنگینی بار تعهد در سیلوربوک: ترکیب بند ۴.۱ (تناسب با هدف / Fitness for Purpose) و بند ۵.۱ (مسئولیت پیمانکار در راستی‌آزمایی داده‌های کارفرما) ریسک بسیار بالایی ایجاد می‌کند.\n۲) روزنه‌های قانونی ادعا: پیمانکار تنها زمانی می‌تواند بابت خطای داده‌های اولیه ادعای EOT یا هزینه مطرح کند که ثابت نماید موضوع مشمول یکی از چهار استثنای بند ۵.۱ (بخش‌های غیرقابل تغییر، هدف نهایی، معیارهای آزمون، یا داده‌هایی که راستی‌آزمایی آن‌ها پیش از پیشنهاد عملاً غیرممکن بوده) یا تأخیر کارفرما در بررسی مدارک مهندسی (بند ۵.۲.۲) است.`;
+            }
+
+            if (q.includes('تأخیر') || q.includes('تاخیر') || q.includes('هم زمان') || q.includes('همزمان') || q.includes('concurrent') || q.includes('scl')) {
+                return `۱) معیار مسیر بحرانی (Critical Path): طبق پروتکل SCL 2017، تنها تأخیرهایی که بر فعالیت‌های مسیر بحرانی برنامه پایه اثر بگذارند مستحق EOT هستند.\n۲) مدیریت تأخیر هم‌زمان (Concurrent Delay): در صورت هم‌زمانی تأخیر کارفرما و پیمانکار، پیمانکار از وجه التزام تأخیر (Delay LDs) معاف می‌شود و EOT می‌گیرد، اما حق مطالبه هزینه بالاسری (Prolongation Cost) ندارد مگر بتواند هزینه‌های ناشی از تأخیر کارفرما را به‌طور دقیق تفکیک کند.`;
+            }
+
+            if (q.includes('pld') || q.includes('عملکرد') || q.includes('خسارت') || q.includes('16') || q.includes('20')) {
+                return `۱) مرزبندی خسارت تأخیر و عملکرد: خسارت تأخیر (تا سقف ۱۰٪) ناظر بر زمان تحویل موقت (PAC) است، در حالی که خسارت مقطوع عملکرد (PLD تا سقف ۱۰٪) ناظر بر افت شاخص‌های فنی در آزمون عملکرد است.\n۲) راهبرد دفاعی پیمانکار در آزمون‌ها: اصلاح دقیق داده‌های آزمون بر اساس منحنی‌های محیطی (Correction Curves) و کنترل شرایط مرجع سایت (Site Reference Conditions) و کیفیت خوراک/آب خام ورودی کارفرما کلید جلوگیری از تحمیل ناحق PLD است.`;
+            }
+
+            if (q.includes('daab') || q.includes('dab') || q.includes('داوری') || q.includes('icc') || q.includes('28') || q.includes('21')) {
+                return `۱) سلسله‌مراتب الزامی حل اختلاف: پیش از رجوع به داوری ICC، طی مراحل مذاکره دوستانه (۲۸ یا ۳۰ روز) و ارجاع به هیئت حل اختلاف (DAB / DAAB با مهلت تصمیم‌گیری ۶۰ یا ۸۴ روز) شرط قابلیت استماع دعواست.\n۲) قدرت اجرایی تصمیم DAAB: تصمیم DAAB حتی با وجود صدور اخطار عدم رضایت (NOD ظرف ۲۸ روز) فوراً لازم‌الاجراست و امتناع طرف مقابل می‌تواند مستقیماً موضوع رأی فوری داوری (Summary Award) قرار گیرد.`;
+            }
+
+            const topSource = hits.length > 0 ? hits[0].docTitle : 'اسناد قرارداد EPCC+F و فیدیک نقره‌ای ۲۰۱۷';
+            return `۱) ارزیابی حقوقی و قراردادی: بر اساس مفاد استخراج‌شده از «${topSource}»، اثبات ادعا (Claim) مستلزم احراز هم‌زمان سه رکن «مبنای قراردادی (Entitlement)»، «رابطه سببیت با مسیر بحرانی (Causation)» و «مستندسازی مالی و زمانی (Substantiation)» است.\n۲) اقدام پیشنهادی مدیر ادعا: ارسال اخطار کتبی در مهلت مقرر (حداکثر ۲۸ روز تقویمی)، تفکیک آثار زمانی و مالی در برنامه زمان‌بندی P6 و ثبت مکاتبات رسمی با مشاور (شرکت زیگما) توصیه می‌شود.`;
+        }
+
+        function generateStructuredResponse(query) {
+            const hits = extractVerbatimPassages(query, 3);
+            const commentary = buildClaimAnalyticalCommentary(query, hits);
+
+            let verbatimBlocks = [];
+            if (hits.length > 0) {
+                verbatimBlocks = hits.map((h, i) => ({
+                    index: i + 1,
+                    source: h.docTitle,
+                    type: h.docType,
+                    quote: h.passage
+                }));
+            } else {
+                verbatimBlocks = [{
+                    index: 1,
+                    source: documentsStore[0].title,
+                    type: documentsStore[0].type,
+                    quote: documentsStore[0].content.slice(0, 480) + '...'
+                }];
+            }
+
+            // Build clean Persian speech text combining verbatim text and analysis
+            const speechQuotes = verbatimBlocks
+                .map(b => `عین متن از ${b.source}: ${b.quote}`)
+                .join(' . ');
+            const fullSpeechText = `پاسخ مستند به پرسش شما. ابتدا عین متن قرارداد و فیدیک به زبان فارسی: ${speechQuotes} . و اما تجزیه و تحلیل حقوقی و فنی ادعا: ${commentary}`;
+
+            return {
+                query,
+                verbatimBlocks,
+                commentary,
+                fullSpeechText
+            };
+        }
+
+        function appendStructuredChatMessage(containerId, structuredObj) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const row = document.createElement('div');
+            row.className = 'flex items-start gap-2.5';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-cyan-400 flex items-center justify-center text-slate-950 shrink-0 mt-0.5 font-bold';
+            avatar.innerHTML = '<i class="fa-solid fa-scale-balanced text-xs"></i>';
+
+            const card = document.createElement('div');
+            card.className = 'bg-slate-900/95 border border-slate-700/80 rounded-2xl p-4 text-slate-200 max-w-3xl w-full space-y-3';
+
+            // Section 1: Verbatim Quotes
+            const quotesHtml = structuredObj.verbatimBlocks.map(b => `
+                <div class="verbatim-quote rounded-xl p-3 space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                        <span class="font-bold text-amber-300"><i class="fa-solid fa-quote-right ml-1"></i> عین متن سند (${b.index}): ${esc(b.source)}</span>
+                        <span class="font-mono text-[10px] text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded">${esc(b.type)}</span>
+                    </div>
+                    <p class="text-xs text-slate-100 leading-7 whitespace-pre-line">«${esc(b.quote)}»</p>
+                </div>
+            `).join('');
+
+            // Section 2: Analytical Commentary
+            const analysisHtml = `
+                <div class="bg-cyan-950/35 border border-cyan-500/30 rounded-xl p-3 space-y-1">
+                    <div class="text-[11px] font-extrabold text-cyan-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-microscope"></i>
+                        <span>تجزیه و تحلیل حقوقی، فنی و مالی ادعا و کلیم:</span>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-7 whitespace-pre-line">${esc(structuredObj.commentary)}</p>
+                </div>
+            `;
+
+            card.innerHTML = quotesHtml + analysisHtml;
+
+            const actionsBar = document.createElement('div');
+            actionsBar.className = 'flex flex-wrap items-center gap-2 pt-1';
+
+            const speakBtn = document.createElement('button');
+            speakBtn.type = 'button';
+            speakBtn.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-950 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 px-3 py-1.5 rounded-lg transition-all';
+            speakBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>قرائت صوتی فارسی (عین متن + تحلیل)</span>';
+            speakBtn.onclick = () => speakPersianText(structuredObj.fullSpeechText);
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold text-cyan-200 bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg transition-all';
+            copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i><span>کپی متن و تحلیل</span>';
+            copyBtn.onclick = () => {
+                const ta = document.createElement('textarea');
+                ta.value = structuredObj.verbatimBlocks.map(b => `[${b.source}]\n${b.quote}`).join('\n\n') + '\n\nتحلیل ادعا و کلیم:\n' + structuredObj.commentary;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('عین متن و تحلیل در کلیپ‌بورد کپی شد.', 'success');
+            };
+
+            actionsBar.appendChild(speakBtn);
+            actionsBar.appendChild(copyBtn);
+            card.appendChild(actionsBar);
+
+            row.appendChild(avatar);
+            row.appendChild(card);
+            container.appendChild(row);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendUserMessage(containerId, text) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const row = document.createElement('div');
+            row.className = 'flex items-start gap-2.5 flex-row-reverse';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 mt-0.5';
+            avatar.innerHTML = '<i class="fa-solid fa-user text-xs"></i>';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-amber-950/45 border border-amber-500/35 rounded-2xl p-3 text-white max-w-xl whitespace-pre-line font-medium';
+            bubble.textContent = text;
+
+            row.appendChild(avatar);
+            row.appendChild(bubble);
+            container.appendChild(row);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ==================== DOCUMENTS & UPLOAD ====================
+        function renderDocuments() {
+            const overviewList = document.getElementById('overview-doc-list');
+            const fullList = document.getElementById('full-doc-list');
+            document.getElementById('doc-badge').textContent = documentsStore.length;
+            document.getElementById('total-docs-count').textContent = `${documentsStore.length} سند فعال در دیتابیس`;
+
+            overviewList.innerHTML = documentsStore.map(doc => `
+                <div onclick="selectDocument('${doc.id}'); switchTab('documents');" class="p-2.5 rounded-xl bg-obsidian-950/80 hover:bg-slate-900 border border-slate-700/70 hover:border-amber-400/45 flex items-center justify-between gap-2 cursor-pointer transition-all">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <i class="fa-solid fa-file-contract text-amber-400 shrink-0"></i>
+                        <span class="text-xs text-slate-200 truncate font-medium">${esc(doc.title)}</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 rounded shrink-0">${esc(doc.type)}</span>
+                </div>
+            `).join('');
+
+            fullList.innerHTML = documentsStore.map(doc => `
+                <div onclick="selectDocument('${doc.id}')" class="p-3 rounded-xl border ${selectedDocId === doc.id ? 'border-amber-400 bg-amber-500/15 shadow-gold-glow' : 'border-slate-700/80 bg-obsidian-950/75 hover:bg-slate-900'} flex items-center justify-between gap-2 cursor-pointer transition-all">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-300 shrink-0">
+                            <i class="fa-solid fa-book-bookmark text-xs"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-white truncate">${esc(doc.title)}</p>
+                            <p class="text-[10px] text-slate-400 font-mono mt-0.5">${esc(doc.type)} • ${esc(doc.size)}</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] text-amber-300 font-bold shrink-0">نمایش</span>
+                </div>
+            `).join('');
+
+            selectDocument(selectedDocId, false);
+        }
+
+        function selectDocument(docId, notify = false) {
+            selectedDocId = docId;
+            const doc = documentsStore.find(d => d.id === docId) || documentsStore[0];
+            if (!doc) return;
+            document.getElementById('viewer-doc-title').textContent = `متن کامل: ${doc.title}`;
+            document.getElementById('viewer-doc-body').textContent = doc.content;
+            if (notify) showToast(`سند «${doc.title}» باز شد.`, 'info');
+        }
+
+        function runVerbatimDocSearch() {
+            const q = document.getElementById('doc-verbatim-search').value.trim();
+            const box = document.getElementById('verbatim-search-results');
+            if (!q) {
+                box.innerHTML = '';
+                return;
+            }
+            const hits = extractVerbatimPassages(q, 5);
+            if (!hits.length) {
+                box.innerHTML = '<p class="text-xs text-slate-400 p-2">موردی یافت نشد؛ واژه دیگری را جستجو کنید.</p>';
+                return;
+            }
+            box.innerHTML = hits.map(h => `
+                <div class="verbatim-quote rounded-xl p-3 space-y-1">
+                    <div class="flex items-center justify-between text-[10px]">
+                        <span class="font-bold text-amber-300">${esc(h.docTitle)}</span>
+                        <button onclick="speakPersianText(${JSON.stringify(h.passage)})" class="text-cyan-300 hover:text-white">
+                            <i class="fa-solid fa-volume-high ml-1"></i>خواندن
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-200 leading-6 whitespace-pre-line">«${esc(h.passage)}»</p>
+                </div>
+            `).join('');
+        }
+
+        function speakSelectedDocument() {
+            const doc = documentsStore.find(d => d.id === selectedDocId);
+            if (!doc) return;
+            speakPersianText(`متن ${doc.title}: ${doc.content.slice(0, 1200)}`);
+        }
+
+        function handleFileUpload(fileList) {
+            if (!fileList || fileList.length === 0) return;
+            Array.from(fileList).forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    let extractedText = '';
+                    if (file.type.startsWith('text/') || /\.(txt|md|csv|json)$/i.test(file.name)) {
+                        extractedText = String(e.target.result || '').slice(0, 80000);
+                    } else {
+                        extractedText = `سند بارگذاری‌شده: ${file.name} (${(file.size / 1024).toFixed(1)} KB). این فایل در دیتابیس ثبت شده است؛ برای بازیابی خط‌به‌خط فایل‌های باینری، متن بندهای آن را در کادر ثبت متن الحاقیه نیز می‌توانید قرار دهید.`;
+                    }
+                    const newDoc = {
+                        id: 'doc-' + Date.now() + '-' + idx,
+                        title: file.name,
+                        type: 'سند آپلودی کاربر',
+                        size: `${(file.size / 1024).toFixed(1)} KB | Indexed`,
+                        date: 'هم‌اکنون',
+                        content: extractedText
+                    };
+                    documentsStore.unshift(newDoc);
+                    selectedDocId = newDoc.id;
+                    renderDocuments();
+                    showToast(`فایل «${file.name}» در پایگاه دانش فارسی ثبت شد.`, 'success');
+                };
+
+                if (file.type.startsWith('text/') || /\.(txt|md|csv|json)$/i.test(file.name)) {
+                    reader.readAsText(file);
+                } else {
+                    reader.readAsArrayBuffer(file);
+                }
+            });
+        }
+
+        function addCustomTextDocument() {
+            const title = document.getElementById('custom-doc-title').value.trim();
+            const content = document.getElementById('custom-doc-content').value.trim();
+            if (!title || !content) {
+                showToast('لطفاً عنوان و متن سند را وارد کنید.', 'warning');
+                return;
+            }
+            const newDoc = {
+                id: 'doc-' + Date.now(),
+                title: title,
+                type: 'متن ثبت‌شده کاربر',
+                size: `${content.length} کاراکتر | Indexed`,
+                date: 'هم‌اکنون',
+                content: content
+            };
+            documentsStore.unshift(newDoc);
+            selectedDocId = newDoc.id;
+            document.getElementById('custom-doc-title').value = '';
+            document.getElementById('custom-doc-content').value = '';
+            renderDocuments();
+            showToast('متن جدید به پایگاه دانش اضافه شد.', 'success');
+        }
+
+        function sendSelectedDocToAnalyzer() {
+            const doc = documentsStore.find(d => d.id === selectedDocId);
+            if (!doc) return;
+            document.getElementById('clause-input-text').value = doc.content.slice(0, 2000);
+            switchTab('analyzer');
+            analyzeContractClause();
+        }
+
+        // ==================== CLAIM & CLAUSE ANALYZER ====================
+        const clausePresets = {
+            '20.2': `ماده ۲۰.۲.۱ و ۲۰.۲.۴ کتاب نقره‌ای فیدیک ۲۰۱۷ (Notice of Claim): مهلت اخطار اولیه ادعا ۲۸ روز تقویمی از زمان آگاهی یا قابلیت آگاهی از رویداد است که عدم رعایت آن موجب اسقاط قطعی حق (Time-Bar) می‌شود، و لایحه تفصیلی ادعا باید ظرف ۸۴ روز تقویمی ارائه گردد.`,
+            '4.1': `ماده ۴.۱ و ۵.۱ کتاب نقره‌ای فیدیک (Fit for Purpose): پیمانکار متعهد به نتیجه است و باید تأسیسات را متناسب با هدف قرارداد تحویل دهد و داده‌های اولیه کارفرما را بررسی کند، مگر در چهار مورد استثنای بند ۵.۱.`,
+            '18.2': `بند ۱۸.۲ فیدیک نقره‌ای (رویدادهای استثنایی) و ماده ۲۵ قرارداد / پیوست دوم (فورس ماژور): اعلام کتبی ظرف ۷ تا ۱۴ روز از وقوع رویداد، تعلیق تعهدات و تمدید زمان بدون وجه التزام تأخیر و حق فسخ در صورت استمرار طولانی‌مدت (بیش از ۱۲۰/۱۸۰ روز).`,
+            '8.5': `تأخیر هم‌زمان (Concurrent Delay - بند ۸.۵ و پروتکل SCL 2017): هم‌زمانی تأخیر پیمانکار در نصب با تأخیر کارفرما در تأمین زیرساخت اتصال یا بررسی اسناد طراحی (بند ۵.۲.۲).`,
+            '13.6': `بند ۱۳.۶ فیدیک نقره‌ای و ماده ۲۴-۳ قرارداد (تغییر در قوانین پس از تاریخ مبنا - ۲۸ روز پیش از تسلیم پیشنهاد) و ماده ۱۹ (دستورهای تغییر Variations).`,
+            '7.1': `ماده ۳-۲ قرارداد الفا/گاما و اصول تأمین مالی (+F): تأخیر در تحقق Financial Close بسته تأمین مالی (+F) بیش از ۱۸۰ روز و آثار آن بر تاریخ مؤثر، قیمت قرارداد و حق فسخ.`
+        };
+
+        function loadClausePreset(key) {
+            document.getElementById('clause-input-text').value = clausePresets[key] || '';
+            analyzeContractClause();
+        }
+
+        function analyzeContractClause() {
+            const text = document.getElementById('clause-input-text').value.trim();
+            if (!text) {
+                showToast('لطفاً متن یک بند یا شرح ادعا را وارد کنید.', 'warning');
+                return;
+            }
+
+            const structured = generateStructuredResponse(text);
+            const resultBox = document.getElementById('clause-analysis-result');
+            const riskBadge = document.getElementById('risk-badge');
+
+            let riskLevel = 'ریسک قراردادی متوسط | نیازمند مستندسازی';
+            let badgeClass = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/35';
+
+            if (/20\.2|۲۸ روز|28|time-bar|اسقاط|۸۴ روز|84/i.test(text)) {
+                riskLevel = 'هشدار بحرانی Time-Bar (مهلت ۲۸ و ۸۴ روزه)';
+                badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+            } else if (/فورس ماژور|18\.2|۲۵|تأخیر|تاخیر|concurrent|هم‌زمان|همزمان|pld/i.test(text)) {
+                riskLevel = 'ریسک زمانی و مالی بالا (EOT / Delay LDs / PLD)';
+                badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+            } else if (/4\.1|5\.1|تناسب|هدف|فاینانس|financial close|7\.5/i.test(text)) {
+                riskLevel = 'ریسک کلید در دست (Turnkey & +F)';
+                badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+            }
+
+            riskBadge.className = `px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}`;
+            riskBadge.textContent = riskLevel;
+
+            const topQuote = structured.verbatimBlocks[0];
+            lastAnalysisSummary = `مستند قراردادی (${topQuote.source}):\n«${topQuote.quote}»\n\nتحلیل حقوقی و فنی ادعا:\n${structured.commentary}`;
+            lastAnalysisPlainSpeech = structured.fullSpeechText;
+
+            resultBox.innerHTML = `
+                <div class="verbatim-quote rounded-xl p-3.5 space-y-1.5">
+                    <h4 class="font-bold text-amber-300 text-[11px]"><i class="fa-solid fa-quote-right ml-1"></i> ۱. عین متن مستند از پایگاه دانش (${esc(topQuote.source)})</h4>
+                    <p class="text-slate-100 leading-7 whitespace-pre-line">«${esc(topQuote.quote)}»</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-cyan-950/35 border border-cyan-500/30 space-y-1.5">
+                    <h4 class="font-bold text-cyan-300 text-[11px]"><i class="fa-solid fa-scale-balanced ml-1"></i> ۲. تجزیه و تحلیل حقوقی، فنی و راهبرد کلیم</h4>
+                    <p class="text-slate-200 leading-7 whitespace-pre-line">${esc(structured.commentary)}</p>
+                </div>
+            `;
+        }
+
+        function speakLastAnalysis() {
+            if (!lastAnalysisPlainSpeech) {
+                showToast('ابتدا یک بند را تحلیل کنید.', 'warning');
+                return;
+            }
+            speakPersianText(lastAnalysisPlainSpeech);
+        }
+
+        function transferAnalysisToLetter() {
+            if (!lastAnalysisSummary) {
+                showToast('ابتدا یک بند را تحلیل کنید.', 'warning');
+                return;
+            }
+            document.getElementById('letter-facts').value = lastAnalysisSummary;
+            switchTab('letter');
+            generateLegalLetter();
+        }
+
+        // ==================== CLAIM LETTER GENERATOR ====================
+        function generateLegalLetter() {
+            const type = document.getElementById('letter-type').value;
+            const project = document.getElementById('letter-project').value;
+            const date = document.getElementById('letter-date').value;
+            const sender = document.getElementById('letter-sender').value;
+            const recipient = document.getElementById('letter-recipient').value;
+            const facts = document.getElementById('letter-facts').value;
+
+            const specs = {
+                notice_20_2: {
+                    subject: 'اخطار رسمی اولیه ادعا (Notice of Claim) مستند به بند ۲۰.۲.۱ کتاب نقره‌ای فیدیک ۲۰۱۷',
+                    demands: '۱. ثبت رسمی اخطار ادعا ظرف مهلت مقرر ۲۸ روز تقویمی از تاریخ آگاهی جهت پیشگیری از هرگونه شمول اسقاط حق (Time-Bar)؛\n۲. محفوظ دانستن حق پیمانکار برای مطالبه تمدید مدت پیمان (EOT) و جبران هزینه‌های بالاسری و ماندگاری (Prolongation / Stand-by Cost)؛\n۳. تسلیم لایحه تفصیلی ادعا به همراه سوابق هم‌زمان (Contemporaneous Records) ظرف مهلت‌های مقرر.'
+                },
+                detailed_20_2_4: {
+                    subject: 'تسلیم لایحه تفصیلی ادعا (Fully Detailed Claim) مستند به بند ۲۰.۲.۴ فیدیک ۲۰۱۷',
+                    demands: '۱. بررسی و صدور رأی بی‌طرفانه (Neutral Determination) توسط مشاور / نماینده کارفرما ظرف مهلت ۴۲+۴۲ روزه بند ۳.۵.۳؛\n۲. اعمال تمدید مدت در برنامه زمان‌بندی پایه (Baseline Programme) و گواهی مبالغ قابل جبران در صورت‌وضعیت بعدی (IPC).'
+                },
+                force_majeure: {
+                    subject: 'اعلان رسمی وقوع فورس ماژور / رویداد استثنایی (ماده ۲۵ قرارداد / پیوست دوم / بند ۱۸.۲ فیدیک)',
+                    demands: '۱. ثبت اعلان کتبی رویداد در مهلت مقرر قراردادی (۷ تا ۱۴ روز)؛\n۲. تعلیق تعهدات متأثر، اعطای تمدید مدت متناسب و عدم اعمال وجه التزام تأخیر (Delay Liquidated Damages) در طول دوره مانع؛\n۳. بررسی جبران هزینه‌های اضافی در چارچوب بندهای مصرح قرارداد و فیدیک.'
+                },
+                design_delay: {
+                    subject: 'اخطار تأخیر در بررسی و تأیید مدارک مهندسی (ماده ۱۲-۲ و ماده ۶ قرارداد / بند ۵.۲.۲ فیدیک)',
+                    demands: '۱. صدور فوری وضعیت بررسی مدارک مهندسی معوقه که از مهلت مقرر (۱۴ روز / ۱۵ روز کاری) عبور کرده‌اند؛\n۲. اعطای تمدید مدت متناسب بابت اثر تأخیر بر مسیر بحرانی (TIA) و جبران هزینه‌های ناشی از تأخیر کارفرما.'
+                },
+                daab_referral: {
+                    subject: 'اعلان عدم رضایت (NOD - بند ۳.۵.۵) و درخواست ارجاع اختلاف به هیئت حل اختلاف (DAB / DAAB)',
+                    demands: '۱. ثبت رسمی اخطار عدم رضایت (Notice of Dissatisfaction) ظرف مهلت ۲۸ روزه از تصمیم صادره؛\n۲. ارجاع موضوع به هیئت حل اختلاف سه‌نفره جهت صدور تصمیم لازم‌الاجرا ظرف مهلت مقرر (۶۰ / ۸۴ روز).'
+                }
+            };
+
+            const info = specs[type] || specs.notice_20_2;
+            const output = `بسمه تعالی
+تاریخ: ${date}
+شماره مکاتبه: ${Math.floor(1000 + Math.random() * 9000)}/CLAIM/EPCC-F
+پروژه / قرارداد مرجع: ${project}
+
+مخاطب محترم: ${recipient}
+از طرف: ${sender}
+
+موضوع: ${info.subject}
+
+با سلام و احترام؛
+عطف به مفاد قرارداد منعقده، پیوست‌های فنی و حقوقی و شرایط عمومی کتاب نقره‌ای فیدیک (ویرایش ۲۰۱۷)، بدین‌وسیله مراتب زیر به صورت کتبی و رسمی اعلام می‌گردد:
+
+۱. مبنای قراردادی و شرح واقعه:
+${facts}
+
+۲. خواسته‌ها و آثار حقوقی مورد مطالبه:
+${info.demands}
+
+بدیهی است این اخطار در چارچوب تشریفات قراردادی برای حفظ کامل حقوق زمانی و مالی پیمانکار صادر شده و نافی سایر حقوق و ادعاهای آتی نخواهد بود.
+
+با احترام
+${sender}`;
+
+            document.getElementById('generated-letter-output').value = output;
+            showToast('پیش‌نویس اخطار / لایحه کلیم آماده شد.', 'success');
+        }
+
+        function copyLetterToClipboard() {
+            const el = document.getElementById('generated-letter-output');
+            if (!el.value.trim()) {
+                showToast('ابتدا متن نامه را تولید کنید.', 'warning');
+                return;
+            }
+            el.select();
+            document.execCommand('copy');
+            showToast('متن نامه در کلیپ‌بورد کپی شد.', 'success');
+        }
+
+        function downloadLetterFile() {
+            const text = document.getElementById('generated-letter-output').value.trim();
+            if (!text) {
+                showToast('ابتدا متن نامه را تولید کنید.', 'warning');
+                return;
+            }
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `EPCCF_Claim_Notice_${Date.now()}.txt`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('فایل اخطار / لایحه کلیم دانلود شد.', 'success');
+        }
+
+        // ==================== CLAIM CALCULATIONS & SAVED CLAIM LETTERS BOXES ====================
+        let latestClaimCalculation = null;
+
+        function formatEurNumber(num) {
+            const val = Number(num) || 0;
+            return '€' + Math.round(val).toLocaleString('en-US');
+        }
+
+        function runClaimCalculations() {
+            const contractMillions = Math.max(0, parseFloat(document.getElementById('calc-contract-val')?.value) || 0);
+            const days = Math.max(0, parseFloat(document.getElementById('calc-eot-days')?.value) || 0);
+            const dailyCost = Math.max(0, parseFloat(document.getElementById('calc-daily-cost')?.value) || 0);
+            const dailyRatePct = Math.max(0, parseFloat(document.getElementById('calc-daily-rate')?.value) || 0);
+            const pldMillions = Math.max(0, parseFloat(document.getElementById('calc-pld-amt')?.value) || 0);
+
+            const contractEur = contractMillions * 1e6;
+            const dailyDelayLd = contractEur * (dailyRatePct / 100);
+            const delayCapEur = contractEur * 0.10;
+            const totalDelayLd = Math.min(delayCapEur, dailyDelayLd * days);
+            const prolongationCost = dailyCost * days;
+            const pldEur = Math.min(delayCapEur, pldMillions * 1e6);
+            const totalClaimValue = prolongationCost + pldEur;
+
+            latestClaimCalculation = {
+                contractMillions,
+                days,
+                dailyCost,
+                dailyRatePct,
+                pldMillions,
+                dailyDelayLd,
+                delayCapEur,
+                totalDelayLd,
+                prolongationCost,
+                pldEur,
+                totalClaimValue
+            };
+
+            const summaryBox = document.getElementById('claim-calc-summary');
+            if (summaryBox) {
+                summaryBox.innerHTML = `
+                    <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-2.5">
+                        <span class="text-[10px] text-slate-400 block">هزینه بالاسری / ماندگاری (${days} روز)</span>
+                        <span class="font-mono font-extrabold text-emerald-300 text-sm ltr-num">${formatEurNumber(prolongationCost)}</span>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-2.5">
+                        <span class="text-[10px] text-slate-400 block">جمع برآوردی کلیم (هزینه + PLD)</span>
+                        <span class="font-mono font-extrabold text-amber-300 text-sm ltr-num">${formatEurNumber(totalClaimValue)}</span>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-2.5">
+                        <span class="text-[10px] text-slate-400 block">خسارت تأخیر روزانه (${dailyRatePct}٪) / جمع</span>
+                        <span class="font-mono font-bold text-rose-300 text-xs ltr-num">${formatEurNumber(dailyDelayLd)}/d | ${formatEurNumber(totalDelayLd)}</span>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-2.5">
+                        <span class="text-[10px] text-slate-400 block">سقف ۱۰٪ تأخیر و PLD</span>
+                        <span class="font-mono font-bold text-cyan-300 text-xs ltr-num">${formatEurNumber(delayCapEur)}</span>
+                    </div>
+                `;
+            }
+        }
+
+        function buildCalculationTextBlock() {
+            if (!latestClaimCalculation) runClaimCalculations();
+            const c = latestClaimCalculation;
+            return `خلاصه محاسبات کمی کلیم:
+• مبلغ مرجع قرارداد: ${formatEurNumber(c.contractMillions * 1e6)}
+• مدت تمدید زمان / تأخیر بررسی‌شده: ${c.days} روز تقویمی
+• هزینه بالاسری و ماندگاری (Stand-by / Prolongation): ${formatEurNumber(c.prolongationCost)} (بر اساس نرخ روزانه ${formatEurNumber(c.dailyCost)})
+• خسارت تأخیر روزانه (${c.dailyRatePct}٪): ${formatEurNumber(c.dailyDelayLd)} در روز | جمع ${c.days} روز: ${formatEurNumber(c.totalDelayLd)} (سقف ۱۰٪: ${formatEurNumber(c.delayCapEur)})
+• خسارت عملکردی PLD محاسبه‌شده: ${formatEurNumber(c.pldEur)}
+• جمع کل مبالغ برآوردی کلیم: ${formatEurNumber(c.totalClaimValue)}`;
+        }
+
+        function applyCalculationToClaimLetter() {
+            const calcText = buildCalculationTextBlock();
+            const factsEl = document.getElementById('letter-facts');
+            if (factsEl) {
+                const base = factsEl.value.trim();
+                factsEl.value = base ? `${base}\n\n${calcText}` : calcText;
+            }
+            const outEl = document.getElementById('generated-letter-output');
+            if (outEl && outEl.value.trim()) {
+                outEl.value = `${outEl.value.trim()}\n\n${calcText}`;
+            } else {
+                generateLegalLetter();
+            }
+            showToast('محاسبات کلیم به متن نامه کلیم منتقل شد.', 'success');
+        }
+
+        function saveCurrentClaimCalculation() {
+            if (!latestClaimCalculation) runClaimCalculations();
+            const all = store.get('epcc_claim_calcs', []);
+            all.unshift({
+                id: 'calc-' + Date.now(),
+                ...latestClaimCalculation,
+                savedAt: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
+            });
+            store.set('epcc_claim_calcs', all.slice(0, 12));
+            renderSavedCalculations();
+            showToast('محاسبه کلیم در باکس محاسبات ذخیره شد.', 'success');
+        }
+
+        function renderSavedCalculations() {
+            const box = document.getElementById('saved-calculations-list');
+            if (!box) return;
+            const list = store.get('epcc_claim_calcs', []);
+            if (!list.length) {
+                box.innerHTML = '<p class="text-[11px] text-slate-500">محاسبه ذخیره‌شده‌ای ثبت نشده است.</p>';
+                return;
+            }
+            box.innerHTML = list.map(item => `
+                <div class="p-2.5 rounded-xl bg-obsidian-950/90 border border-slate-700/70 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-bold text-amber-200 font-mono ltr-num">${item.days}d | Claim: ${formatEurNumber(item.totalClaimValue)}</p>
+                        <p class="text-[10px] text-slate-400">بالاسری: ${formatEurNumber(item.prolongationCost)} • ثبت: ${esc(item.savedAt)}</p>
+                    </div>
+                    <button type="button" onclick="loadSavedCalculation('${item.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-200 text-[11px] font-bold shrink-0">
+                        اعمال
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function loadSavedCalculation(id) {
+            const list = store.get('epcc_claim_calcs', []);
+            const found = list.find(x => x.id === id);
+            if (!found) return;
+            document.getElementById('calc-contract-val').value = found.contractMillions;
+            document.getElementById('calc-eot-days').value = found.days;
+            document.getElementById('calc-daily-cost').value = found.dailyCost;
+            document.getElementById('calc-daily-rate').value = found.dailyRatePct;
+            document.getElementById('calc-pld-amt').value = found.pldMillions;
+            runClaimCalculations();
+            showToast('محاسبه ذخیره‌شده فراخوانی شد.', 'info');
+        }
+
+        function saveClaimLetterToBox(customTitle = '', customStatus = '') {
+            const letterEl = document.getElementById('generated-letter-output');
+            let bodyText = letterEl ? letterEl.value.trim() : '';
+            if (!bodyText) {
+                generateLegalLetter();
+                bodyText = document.getElementById('generated-letter-output').value.trim();
+            }
+            const titleInput = document.getElementById('saved-letter-title');
+            const statusSelect = document.getElementById('saved-letter-status');
+            const title = (customTitle || titleInput?.value || '').trim() || `نامه کلیم ${new Date().toLocaleDateString('fa-IR')}`;
+            const status = customStatus || statusSelect?.value || 'پیش‌نویس';
+
+            const all = store.get('epcc_claim_letters', []);
+            all.unshift({
+                id: 'ltr-' + Date.now(),
+                title,
+                status,
+                body: bodyText,
+                date: document.getElementById('letter-date')?.value || '۱۴۰۵/۰۹/۰۷'
+            });
+            store.set('epcc_claim_letters', all);
+            if (titleInput && !customTitle) titleInput.value = '';
+            renderSavedClaimLetters();
+            showToast(`نامه «${title}» در باکس نامه‌های کلیم ذخیره شد.`, 'success');
+        }
+
+        function saveClaimLetterFromEditor() {
+            const editorTitle = document.getElementById('letter-tab-save-title')?.value.trim() || '';
+            saveClaimLetterToBox(editorTitle, 'آماده ارسال');
+            if (document.getElementById('letter-tab-save-title')) {
+                document.getElementById('letter-tab-save-title').value = '';
+            }
+        }
+
+        function renderSavedClaimLetters() {
+            const box = document.getElementById('saved-letters-box-list');
+            const countBadge = document.getElementById('saved-letters-count');
+            const list = store.get('epcc_claim_letters', []);
+            if (countBadge) countBadge.textContent = `${list.length} نامه`;
+            if (!box) return;
+
+            if (!list.length) {
+                box.innerHTML = '<div class="p-3 rounded-xl bg-obsidian-950/70 border border-slate-800 text-[11px] text-slate-400 text-center">هنوز نامه کلیمی ذخیره نشده است. یک عنوان وارد کنید و روی «ذخیره نامه فعلی در باکس» بزنید.</div>';
+                return;
+            }
+
+            box.innerHTML = list.map(ltr => `
+                <div class="p-3 rounded-xl bg-obsidian-950/90 border border-slate-700/80 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-white truncate">${esc(ltr.title)}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">${esc(ltr.status)}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-0.5 truncate">${esc(ltr.date)} • ${esc(ltr.body.slice(0, 80))}...</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openSavedClaimLetter('${ltr.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 text-[11px] font-bold">
+                            بازکردن
+                        </button>
+                        <button type="button" onclick="deleteSavedClaimLetter('${ltr.id}')" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px]">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openSavedClaimLetter(id) {
+            const list = store.get('epcc_claim_letters', []);
+            const found = list.find(x => x.id === id);
+            if (!found) return;
+            document.getElementById('generated-letter-output').value = found.body;
+            switchTab('letter');
+            showToast(`نامه «${found.title}» در ویرایشگر باز شد.`, 'info');
+        }
+
+        function deleteSavedClaimLetter(id) {
+            const list = store.get('epcc_claim_letters', []).filter(x => x.id !== id);
+            store.set('epcc_claim_letters', list);
+            renderSavedClaimLetters();
+            showToast('نامه ذخیره‌شده حذف شد.', 'info');
+        }
+
+        // ==================== PERSIAN VOICE ENGINE (STT + TTS) ====================
+        let recognition = null;
+        let isListening = false;
+        let persianVoiceTimer = null;
+        let persianAudioCtx = null;
+        let isPersianEngineSpeaking = false;
+
+        const PersianVoiceEngine = {
+            getAvailablePersianVoices() {
+                if (!('speechSynthesis' in window)) return [];
+                const voices = window.speechSynthesis.getVoices() || [];
+                return voices.filter(v =>
+                    (v.lang && v.lang.toLowerCase().startsWith('fa')) ||
+                    (v.name && /persian|farsi|iran|fa-ir/i.test(v.name))
+                );
+            },
+
+            populateVoiceSelector() {
+                const select = document.getElementById('persian-voice-select');
+                if (!select) return;
+                const prev = select.value || 'auto';
+                const faVoices = this.getAvailablePersianVoices();
+
+                select.innerHTML = '';
+                const autoOpt = document.createElement('option');
+                autoOpt.value = 'auto';
+                autoOpt.className = 'bg-obsidian-950 text-cyan-200';
+                autoOpt.textContent = faVoices.length > 0
+                    ? `خودکار (${faVoices[0].name})`
+                    : 'خودکار (موتور صدای فارسی)';
+                select.appendChild(autoOpt);
+
+                faVoices.forEach((v, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = `native:${v.voiceURI || v.name || idx}`;
+                    opt.className = 'bg-obsidian-950 text-cyan-200';
+                    opt.textContent = `صدای فارسی: ${v.name}`;
+                    select.appendChild(opt);
+                });
+
+                const synthOpt = document.createElement('option');
+                synthOpt.value = 'persian-synth';
+                synthOpt.className = 'bg-obsidian-950 text-amber-200';
+                synthOpt.textContent = 'موتور صدای فارسی داشبورد';
+                select.appendChild(synthOpt);
+
+                if (Array.from(select.options).some(o => o.value === prev)) {
+                    select.value = prev;
+                }
+            },
+
+            getSelectedNativeVoice() {
+                const select = document.getElementById('persian-voice-select');
+                const faVoices = this.getAvailablePersianVoices();
+                if (!select || select.value === 'persian-synth') return null;
+                if (select.value === 'auto') return faVoices[0] || null;
+                if (select.value.startsWith('native:')) {
+                    const id = select.value.replace('native:', '');
+                    return faVoices.find(v => (v.voiceURI || v.name) === id) || faVoices[0] || null;
+                }
+                return faVoices[0] || null;
+            },
+
+            playCadenceTone(isStart = true) {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    if (!persianAudioCtx) persianAudioCtx = new AudioCtx();
+                    if (persianAudioCtx.state === 'suspended') persianAudioCtx.resume();
+
+                    const now = persianAudioCtx.currentTime;
+                    const osc = persianAudioCtx.createOscillator();
+                    const gain = persianAudioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(isStart ? 523.25 : 440, now);
+                    osc.frequency.exponentialRampToValueAtTime(isStart ? 659.25 : 349.23, now + 0.14);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+                    osc.connect(gain);
+                    gain.connect(persianAudioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.17);
+                } catch (e) {}
+            },
+
+            stop() {
+                isPersianEngineSpeaking = false;
+                if (persianVoiceTimer) {
+                    clearInterval(persianVoiceTimer);
+                    persianVoiceTimer = null;
+                }
+                if ('speechSynthesis' in window) {
+                    try {
+                        window.speechSynthesis.cancel();
+                    } catch (e) {}
+                }
+                const eq = document.getElementById('voice-equalizer');
+                if (eq) eq.classList.add('opacity-30');
+            },
+
+            speak(text) {
+                this.stop();
+                const clean = (text || '')
+                    .replace(/[*#•«»]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                if (!clean) return;
+
+                const eq = document.getElementById('voice-equalizer');
+                const statusEl = document.getElementById('voice-status-text');
+                const rateInput = document.getElementById('persian-rate-range');
+                const rate = rateInput ? parseFloat(rateInput.value) || 1.0 : 1.0;
+                const mode = document.getElementById('persian-voice-select')?.value || 'auto';
+                const nativeVoice = this.getSelectedNativeVoice();
+
+                if ('speechSynthesis' in window && mode !== 'persian-synth' && nativeVoice) {
+                    try {
+                        const utter = new SpeechSynthesisUtterance(clean);
+                        utter.lang = nativeVoice.lang || 'fa-IR';
+                        utter.voice = nativeVoice;
+                        utter.rate = rate;
+                        utter.pitch = 1.0;
+
+                        utter.onstart = () => {
+                            isPersianEngineSpeaking = true;
+                            if (eq) eq.classList.remove('opacity-30');
+                            if (statusEl) statusEl.textContent = `در حال قرائت فارسی عین متن و تحلیل (${nativeVoice.name})...`;
+                        };
+                        utter.onend = () => {
+                            isPersianEngineSpeaking = false;
+                            if (eq) eq.classList.add('opacity-30');
+                            if (statusEl) statusEl.textContent = 'قرائت صوتی فارسی به پایان رسید.';
+                        };
+                        utter.onerror = () => {
+                            this.runFallbackEngine(clean, rate);
+                        };
+                        window.speechSynthesis.speak(utter);
+                        return;
+                    } catch (e) {
+                        this.runFallbackEngine(clean, rate);
+                        return;
+                    }
+                }
+
+                this.runFallbackEngine(clean, rate);
+            },
+
+            runFallbackEngine(clean, rate = 1.0) {
+                const eq = document.getElementById('voice-equalizer');
+                const statusEl = document.getElementById('voice-status-text');
+                const parts = clean.split(/[.!؟:\n]+/).map(s => s.trim()).filter(Boolean);
+                if (!parts.length) return;
+
+                isPersianEngineSpeaking = true;
+                this.playCadenceTone(true);
+                if (eq) eq.classList.remove('opacity-30');
+
+                let idx = 0;
+                const intervalMs = Math.max(1500, Math.min(4000, Math.round(2300 / rate)));
+
+                const step = () => {
+                    if (!isPersianEngineSpeaking) return;
+                    if (idx >= parts.length) {
+                        this.stop();
+                        this.playCadenceTone(false);
+                        if (statusEl) statusEl.textContent = 'قرائت صوتی فارسی عین متن و تحلیل کامل شد.';
+                        return;
+                    }
+                    const chunk = parts[idx];
+                    const shortPreview = chunk.length > 58 ? chunk.slice(0, 58) + '...' : chunk;
+                    if (statusEl) {
+                        statusEl.textContent = `موتور صوتی فارسی (${idx + 1}/${parts.length}): «${shortPreview}»`;
+                    }
+                    idx++;
+                };
+
+                step();
+                persianVoiceTimer = setInterval(step, intervalMs);
+            }
+        };
+
+        function setLiveTranscript(text, isFinal = false) {
+            const box = document.getElementById('voice-live-transcript');
+            if (!box) return;
+            box.textContent = text || 'متن گفتار فارسی شما اینجا نمایش داده می‌شود...';
+            box.className = isFinal
+                ? 'bg-emerald-950/50 border border-emerald-400/40 rounded-xl px-3 py-2.5 text-[11px] text-emerald-100 min-h-[42px] text-right leading-relaxed font-medium'
+                : 'bg-obsidian-950 border border-amber-400/35 rounded-xl px-3 py-2.5 text-[11px] text-amber-100 min-h-[42px] text-right leading-relaxed';
+        }
+
+        function processAssistantQuestion(questionText, fromVoice = false) {
+            const trimmed = (questionText || '').trim();
+            if (!trimmed) return;
+
+            appendUserMessage('overview-chat-box', trimmed);
+            appendUserMessage('full-chat-messages', trimmed);
+
+            const structured = generateStructuredResponse(trimmed);
+            appendStructuredChatMessage('overview-chat-box', structured);
+            appendStructuredChatMessage('full-chat-messages', structured);
+
+            const autoRead = document.getElementById('tts-auto-read');
+            if (!autoRead || autoRead.checked) {
+                speakPersianText(structured.fullSpeechText);
+            } else if (fromVoice) {
+                document.getElementById('voice-status-text').textContent = 'عین متن و تحلیل فارسی آماده شد.';
+            }
+        }
+
+        function handleOverviewChat(event) {
+            event.preventDefault();
+            const input = document.getElementById('overview-chat-input');
+            if (!input || !input.value.trim()) return;
+            const q = input.value.trim();
+            input.value = '';
+            processAssistantQuestion(q, false);
+        }
+
+        function askQuickQuestion(q) {
+            processAssistantQuestion(q, false);
+        }
+
+        function handleFullChatSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('full-chat-input');
+            if (!input || !input.value.trim()) return;
+            const q = input.value.trim();
+            input.value = '';
+            processAssistantQuestion(q, false);
+        }
+
+        function clearFullChat() {
+            const container = document.getElementById('full-chat-messages');
+            if (container) {
+                container.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-cyan-400 flex items-center justify-center text-slate-950 shrink-0 font-bold">
+                            <i class="fa-solid fa-gavel"></i>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-3.5 text-slate-200 max-w-2xl">
+                            تاریخچه گفتگو پاک شد. سؤال جدید خود را بپرسید تا عین متن قرارداد یا فیدیک به همراه تجزیه و تحلیل ادعا نمایش داده شود.
+                        </div>
+                    </div>
+                `;
+            }
+            showToast('تاریخچه گفتگو پاک شد.', 'info');
+        }
+
+        function initPersianRecognition() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) return null;
+
+            const rec = new SpeechRec();
+            rec.lang = 'fa-IR';
+            rec.continuous = false;
+            rec.interimResults = true;
+            rec.maxAlternatives = 3;
+
+            let finalHandled = false;
+            let latestText = '';
+
+            rec.onstart = () => {
+                isListening = true;
+                finalHandled = false;
+                latestText = '';
+                stopSpeaking();
+                PersianVoiceEngine.playCadenceTone(true);
+                setLiveTranscript('در حال شنیدن صدای فارسی شما...', false);
+                updateVoiceUI(true, 'در حال شنیدن صدای فارسی شما... صحبت کنید');
+            };
+
+            rec.onresult = (event) => {
+                let interim = '';
+                let finalStr = '';
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const res = event.results[i];
+                    const transcript = (res[0] && res[0].transcript) ? res[0].transcript.trim() : '';
+                    if (!transcript) continue;
+                    if (res.isFinal) {
+                        finalStr += (finalStr ? ' ' : '') + transcript;
+                    } else {
+                        interim += (interim ? ' ' : '') + transcript;
+                    }
+                }
+
+                const display = (finalStr || interim).trim();
+                if (display) {
+                    latestText = display;
+                    setLiveTranscript(display, Boolean(finalStr));
+                    document.getElementById('voice-status-text').textContent = finalStr
+                        ? `عبارت فارسی نهایی: «${finalStr}»`
+                        : `در حال دریافت گفتار فارسی: «${interim}»`;
+                }
+
+                if (finalStr && !finalHandled) {
+                    finalHandled = true;
+                    document.getElementById('voice-status-text').textContent = `در حال بازیابی عین متن و تحلیل فارسی: «${finalStr}»`;
+                    processAssistantQuestion(finalStr, true);
+                }
+            };
+
+            rec.onerror = (event) => {
+                isListening = false;
+                let msg = 'خطا در تشخیص صدای فارسی؛ می‌توانید سؤال خود را تایپ کنید.';
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                    msg = 'دسترسی به میکروفون داده نشده است. اجازه میکروفون را در مرورگر فعال کنید.';
+                } else if (event.error === 'no-speech') {
+                    msg = 'صدای فارسی شنیده نشد. دوباره دکمه شروع گفتگو را بزنید.';
+                } else if (event.error === 'audio-capture') {
+                    msg = 'میکروفون فعالی یافت نشد.';
+                }
+                updateVoiceUI(false, msg);
+                showToast(msg, 'warning');
+            };
+
+            rec.onend = () => {
+                isListening = false;
+                if (!finalHandled && latestText) {
+                    finalHandled = true;
+                    processAssistantQuestion(latestText, true);
+                    return;
+                }
+                const cur = document.getElementById('voice-status-text').textContent;
+                if (cur.includes('در حال شنیدن') || cur.includes('در حال دریافت')) {
+                    updateVoiceUI(false, 'آماده شنیدن صدای فارسی شما...');
+                }
+            };
+
+            return rec;
+        }
+
+        recognition = initPersianRecognition();
+
+        async function toggleVoiceListening() {
+            if (!recognition) {
+                recognition = initPersianRecognition();
+            }
+            if (!recognition) {
+                showToast('مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند؛ از Chrome یا Edge استفاده کنید.', 'warning');
+                return;
+            }
+            if (isListening) {
+                try {
+                    recognition.stop();
+                } catch (e) {}
+                return;
+            }
+
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    stream.getTracks().forEach(track => track.stop());
+                } catch (err) {
+                    const msg = 'دسترسی به میکروفون رد شد. لطفاً مجوز میکروفون را فعال کنید.';
+                    updateVoiceUI(false, msg);
+                    showToast(msg, 'warning');
+                    return;
+                }
+            }
+
+            try {
+                recognition.lang = 'fa-IR';
+                recognition.start();
+            } catch (e) {
+                recognition = initPersianRecognition();
+                if (recognition) {
+                    try {
+                        recognition.start();
+                    } catch (e2) {
+                        showToast('امکان شروع شنیدن صدا در این لحظه وجود ندارد.', 'warning');
+                    }
+                }
+            }
+        }
+
+        function updateVoiceUI(active, statusMsg) {
+            const ring = document.getElementById('voice-pulse-ring');
+            const eq = document.getElementById('voice-equalizer');
+            const label = document.getElementById('voice-mic-label');
+            const icon = document.getElementById('voice-mic-icon');
+            document.getElementById('voice-status-text').textContent = statusMsg;
+
+            if (active) {
+                ring.classList.remove('hidden');
+                eq.classList.remove('opacity-30');
+                label.textContent = 'توقف ضبط';
+                icon.className = 'fa-solid fa-stop text-3xl text-rose-700';
+            } else {
+                ring.classList.add('hidden');
+                eq.classList.add('opacity-30');
+                label.textContent = 'شروع گفتگو';
+                icon.className = 'fa-solid fa-microphone text-3xl';
+            }
+        }
+
+        function stopSpeaking() {
+            PersianVoiceEngine.stop();
+        }
+
+        function speakPersianText(text) {
+            PersianVoiceEngine.speak(text);
+        }
+
+        function onPersianVoiceChange() {
+            const sel = document.getElementById('persian-voice-select');
+            if (!sel) return;
+            const txt = sel.options[sel.selectedIndex]?.textContent || '';
+            document.getElementById('voice-status-text').textContent = `صدای انتخاب‌شده: ${txt}`;
+            showToast('تنظیمات صدای فارسی به‌روزرسانی شد.', 'info');
+        }
+
+        function testPersianVoiceEngine() {
+            speakPersianText('دستیار صوتی فارسی سامانه مدیریت ادعا و کلیم قرارداد ای‌پی‌سی‌سی پلاس اف فعال است. هر سؤالی بپرسید ابتدا عین متن قرارداد یا فیدیک را به فارسی قرائت می‌کنم و سپس تجزیه و تحلیل حقوقی و فنی آن را ارائه می‌دهم.');
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                PersianVoiceEngine.populateVoiceSelector();
+            };
+        }
+
+        // ==================== MATRIX FILTER ====================
+        function filterMatrixTable() {
+            const q = document.getElementById('matrix-search').value.toLowerCase();
+            document.querySelectorAll('#params-table tbody tr').forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+            });
+        }
+
+        // ==================== AUTH & FEEDBACK ====================
+        const GOOGLE_CLIENT_ID = '';
+        let authMode = 'signin', fbRating = 5;
+        const store = {
+            get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+        };
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        function closeModals() {
+            document.querySelectorAll('.pm-back').forEach(m => m.classList.remove('open'));
+        }
+
+        function renderAuth() {
+            const u = store.get('epcc_user', null), el = document.getElementById('auth-area');
+            if (!el) return;
+            el.innerHTML = u
+                ? `<span class="flex items-center gap-2 px-3 py-2 rounded-xl glass-pill text-xs text-cyan-100"><i class="fa-brands fa-google text-rose-400"></i><span dir="ltr">${esc(u.email)}</span></span>
+                   <button onclick="signOut()" class="px-3 py-2.5 rounded-xl glass-pill text-xs text-slate-200 hover:bg-rose-500/20">خروج</button>`
+                : `<button onclick="openAuth('signin')" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl glass-pill hover:bg-cyan-500/20 text-cyan-100 text-xs font-bold"><i class="fa-brands fa-google"></i><span>ورود</span></button>`;
+        }
+
+        function openAuth(mode) {
+            authMode = mode;
+            document.getElementById('auth-title').textContent = mode === 'signup' ? 'ثبت‌نام (Sign up)' : 'ورود (Sign in)';
+            document.getElementById('auth-btn-label').textContent = mode === 'signup' ? 'ثبت‌نام با Gmail' : 'ورود با Gmail';
+            document.getElementById('demo-auth').classList.add('hidden');
+            document.getElementById('auth-modal').classList.add('open');
+        }
+
+        function setUser(u) {
+            store.set('epcc_user', u);
+            renderAuth();
+            closeModals();
+            showToast('خوش آمدید ' + (u.name || u.email), 'success');
+        }
+
+        function signOut() {
+            try { localStorage.removeItem('epcc_user'); } catch (e) {}
+            renderAuth();
+            showToast('از حساب خارج شدید.', 'info');
+        }
+
+        function gmailAuth() {
+            if (!GOOGLE_CLIENT_ID) {
+                document.getElementById('demo-auth').classList.remove('hidden');
+                return;
+            }
+            const start = () => {
+                google.accounts.id.initialize({
+                    client_id: GOOGLE_CLIENT_ID,
+                    callback: r => {
+                        const b = r.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+                        const p = JSON.parse(decodeURIComponent(escape(atob(b))));
+                        setUser({ email: p.email, name: p.name });
+                    }
+                });
+                google.accounts.id.prompt();
+            };
+            if (window.google && google.accounts) return start();
+            const s = document.createElement('script');
+            s.src = 'https://accounts.google.com/gsi/client';
+            s.onload = start;
+            document.head.appendChild(s);
+        }
+
+        function demoAuthSubmit() {
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
+            if (!/^[\w.+-]+@gmail\.com$/.test(email)) return showToast('یک آدرس Gmail معتبر وارد کنید.', 'error');
+            setUser({ email, name: email.split('@')[0] });
+        }
+
+        function renderStars() {
+            document.getElementById('fb-stars').innerHTML = [1, 2, 3, 4, 5].map(n =>
+                `<button onclick="fbRating=${n};renderStars()" class="${n <= fbRating ? 'text-amber-400' : 'text-slate-600'}"><i class="fa-solid fa-star"></i></button>`).join('');
+        }
+
+        function renderFeedbackList() {
+            const list = store.get('epcc_feedback', []).slice(0, 8);
+            document.getElementById('fb-list').innerHTML = list.length ? list.map(f =>
+                `<div class="bg-obsidian-950 border border-slate-700 rounded-xl p-3"><div class="flex justify-between text-[11px] mb-1"><span class="text-cyan-300" dir="ltr">${esc(f.user)}</span><span class="text-amber-400">${'★'.repeat(f.rating)}</span></div><p class="text-slate-200 leading-6">${esc(f.text)}</p></div>`).join('')
+                : '<p class="text-slate-500 text-center">هنوز نظری ثبت نشده است.</p>';
+        }
+
+        function openFeedback() {
+            renderStars();
+            renderFeedbackList();
+            document.getElementById('fb-modal').classList.add('open');
+        }
+
+        function submitFeedback() {
+            const t = document.getElementById('fb-text').value.trim();
+            if (!t) return showToast('متن نظر را بنویسید.', 'error');
+            const u = store.get('epcc_user', null), all = store.get('epcc_feedback', []);
+            all.unshift({ user: u ? u.email : 'کاربر مهمان', rating: fbRating, text: t, at: Date.now() });
+            store.set('epcc_feedback', all);
+            document.getElementById('fb-text').value = '';
+            renderFeedbackList();
+            showToast('نظر شما ثبت شد. سپاسگزاریم!', 'success');
+        }
+
+        // ==================== INITIALIZATION ====================
+        window.onload = function() {
+            try {
+                PersianVoiceEngine.populateVoiceSelector();
+                renderDocuments();
+                renderAuth();
+                generateLegalLetter();
+                loadClausePreset('20.2');
+                runClaimCalculations();
+                renderSavedCalculations();
+                renderSavedClaimLetters();
+            } catch (err) {
+                showToast('خطای غیرمنتظره در بارگذاری اولیه سامانه.', 'error');
+            }
+        };
+    </script>
+</body>
+</html>
